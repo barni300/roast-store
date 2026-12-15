@@ -81,9 +81,10 @@ p {
   text-wrap: pretty;
 }
 
-/* Lists that have a class are styled by us (e.g. navigation), not as bullets. */
-ul[class],
-ol[class] {
+/* Lists that have a class are styled by us (e.g. navigation), not as bullets.
+   :where() makes the specificity zero, so any component class can override
+   this padding. Without it, ul[class] (0,1,1) beat .site-nav__list (0,1,0). */
+:where(ul[class], ol[class]) {
   list-style: none;
   padding: 0;
 }
