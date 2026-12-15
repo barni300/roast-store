@@ -30,3 +30,7 @@ The project needs no build step. Because it uses ES modules, open it through a l
 ```bash
 npx serve .
 ```
+
+## Credits
+
+- Hero photo by [Nathan Dumlao](https://unsplash.com/photos/XOhI_kW_TaM) on [Unsplash](https://unsplash.com) ([Unsplash License](https://unsplash.com/license)).

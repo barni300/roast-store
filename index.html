@@ -55,10 +55,49 @@
   </header>
 
   <main id="main">
-    <div class="container">
-      <h1>ROAST — Specialty Coffee</h1>
-      <!-- Hero, catalog, newsletter: stages 5–12 -->
-    </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Specialty coffee · Small-batch roasted</p>
+          <h1 class="hero__title" id="hero-title">Coffee worth slowing down for</h1>
+          <p class="hero__lead">
+            Single-origin beans from Ethiopia to Colombia, roasted in small batches and shipped fresh.
+            Every bag tells its story: origin, process and tasting notes.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#catalog">Shop coffee</a>
+            <a class="button button--secondary" href="#newsletter">Get brewing tips</a>
+          </div>
+        </div>
+
+        <picture class="hero__media">
+          <!-- Tablet and desktop: tall 4:5 crop in the right column -->
+          <source
+            media="(min-width: 48rem)"
+            type="image/webp"
+            srcset="assets/images/hero-4x5-480.webp 480w,
+                    assets/images/hero-4x5-800.webp 800w,
+                    assets/images/hero-4x5-1200.webp 1200w"
+            sizes="(min-width: 79rem) 36rem, calc(50vw - 3.5rem)"
+            width="800"
+            height="1000">
+          <!-- Mobile: wide 4:3 crop under the text -->
+          <img
+            class="hero__image"
+            src="assets/images/hero-4x3-960.webp"
+            srcset="assets/images/hero-4x3-640.webp 640w,
+                    assets/images/hero-4x3-960.webp 960w,
+                    assets/images/hero-4x3-1440.webp 1440w"
+            sizes="calc(100vw - 2rem)"
+            width="960"
+            height="720"
+            alt="A latte with heart-shaped latte art in a white cup, surrounded by roasted coffee beans"
+            fetchpriority="high">
+        </picture>
+      </div>
+    </section>
+
+    <!-- Catalog, newsletter: stages 6–12 -->
   </main>
 
   <footer>
