@@ -2,7 +2,9 @@
 
 An online store for specialty coffee, built with vanilla HTML, CSS and JavaScript (ES modules), with no frameworks.
 
-> Work in progress. The live demo link and the full description will be added as the project grows.
+**Live demo:** https://roast-store-teal.vercel.app/
+
+> Work in progress. The full description will be added as the project grows.
 
 ## Tech stack
 
