@@ -17,3 +17,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Private project brief (kept locally only)
+PROJECT_BRIEF.md
