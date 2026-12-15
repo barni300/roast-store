@@ -55,6 +55,14 @@
   --space-2xl: 4rem;    /* 64px */
   --space-3xl: 6rem;    /* 96px */
 
+  /* ---- Layout ---- */
+  --container-max: 75rem;    /* 1200px: max content width */
+  --gutter: var(--space-sm); /* side padding; larger on wide screens (responsive.css) */
+  --header-height: 4rem;     /* 64px */
+
+  /* ---- Layers (z-index) ---- */
+  --z-header: 100;
+
   /* ---- Shapes ---- */
   --radius-sm: 4px;
   --radius-md: 8px;

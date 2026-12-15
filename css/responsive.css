@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Responsive: overrides for wider screens (mobile-first, min-width).
+   Breakpoints are in rem so they follow the user's font-size setting.
+   ========================================================================== */
+
+/* ---- Tablet and up: 768px ---- */
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--space-lg);
+  }
+
+  /* The full menu fits in the header: no burger needed. */
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav__list {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-md);
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .site-nav__list > li + li {
+    border-top: 0;
+  }
+
+  .site-nav__link {
+    padding-block: var(--space-xs);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .site-header__inner {
+    gap: var(--space-md);
+  }
+}
