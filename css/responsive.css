@@ -38,4 +38,19 @@
   .site-header__inner {
     gap: var(--space-md);
   }
+
+  /* Hero: text and image side by side. */
+  .hero {
+    padding-block: var(--space-2xl) var(--space-3xl);
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .hero__image {
+    aspect-ratio: 4 / 5;
+  }
 }
