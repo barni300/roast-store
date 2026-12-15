@@ -1,0 +1,19 @@
+# IDE settings (WebStorm / JetBrains)
+.idea/
+
+# Dependencies (in case npm is ever used)
+node_modules/
+
+# Environment variables and secrets — never commit these
+.env
+.env.*
+
+# Vercel CLI local data
+.vercel/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
