@@ -53,4 +53,8 @@
   .hero__image {
     aspect-ratio: 4 / 5;
   }
+
+  .catalog {
+    padding-block: var(--space-3xl);
+  }
 }

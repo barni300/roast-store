@@ -20,6 +20,15 @@ html {
   margin-inline: auto;
 }
 
+/* ---- Product grid ----
+   auto-fill + minmax: as many columns as fit, each at least 15rem wide.
+   No media queries needed: 1 column on phones, 2–4 on wider screens. */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-xl) var(--space-md);
+}
+
 /* ---- Site header ---- */
 .site-header {
   position: sticky;

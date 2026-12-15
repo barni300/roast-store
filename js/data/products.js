@@ -1,0 +1,129 @@
+/**
+ * Product catalog: the single source of data for the store.
+ *
+ * Conventions:
+ * - origin, process and roast are keys, not display text. Filters compare
+ *   keys, and the visible labels come from translations (stage 11).
+ * - Text a shopper reads (tasting notes) has an English and a Slovak version.
+ * - price is in euro cents (1450 = €14.50). Whole numbers avoid floating-point
+ *   errors: in JavaScript 0.1 + 0.2 === 0.30000000000000004.
+ * - weight is in grams.
+ *
+ * @typedef {Object} Product
+ * @property {string} id          Unique, URL-friendly identifier.
+ * @property {string} name        Product name (a growing region; not translated).
+ * @property {string} origin      Country key, e.g. 'ethiopia'.
+ * @property {string} process     'washed' | 'natural' | 'honey' | 'wet-hulled'.
+ * @property {string} roast       'light' | 'medium' | 'dark'.
+ * @property {{en: string[], sk: string[]}} notes  Tasting notes.
+ * @property {number} price       Price in euro cents.
+ * @property {number} weight      Bag weight in grams.
+ */
+
+/** @type {Product[]} */
+export const products = [
+  {
+    id: 'ethiopia-yirgacheffe',
+    name: 'Yirgacheffe',
+    origin: 'ethiopia',
+    process: 'washed',
+    roast: 'light',
+    notes: {
+      en: ['Jasmine', 'Bergamot', 'Peach'],
+      sk: ['Jazmín', 'Bergamot', 'Broskyňa'],
+    },
+    price: 1450,
+    weight: 250,
+  },
+  {
+    id: 'kenya-nyeri',
+    name: 'Nyeri',
+    origin: 'kenya',
+    process: 'washed',
+    roast: 'light',
+    notes: {
+      en: ['Blackcurrant', 'Grapefruit', 'Hibiscus'],
+      sk: ['Čierna ríbezľa', 'Grapefruit', 'Ibištek'],
+    },
+    price: 1690,
+    weight: 250,
+  },
+  {
+    id: 'rwanda-nyamasheke',
+    name: 'Nyamasheke',
+    origin: 'rwanda',
+    process: 'natural',
+    roast: 'light',
+    notes: {
+      en: ['Strawberry', 'Plum', 'Black tea'],
+      sk: ['Jahoda', 'Slivka', 'Čierny čaj'],
+    },
+    price: 1580,
+    weight: 250,
+  },
+  {
+    id: 'colombia-huila',
+    name: 'Huila',
+    origin: 'colombia',
+    process: 'washed',
+    roast: 'medium',
+    notes: {
+      en: ['Red apple', 'Caramel', 'Cocoa'],
+      sk: ['Červené jablko', 'Karamel', 'Kakao'],
+    },
+    price: 1350,
+    weight: 250,
+  },
+  {
+    id: 'guatemala-antigua',
+    name: 'Antigua',
+    origin: 'guatemala',
+    process: 'washed',
+    roast: 'medium',
+    notes: {
+      en: ['Milk chocolate', 'Almond', 'Orange zest'],
+      sk: ['Mliečna čokoláda', 'Mandľa', 'Pomarančová kôra'],
+    },
+    price: 1390,
+    weight: 250,
+  },
+  {
+    id: 'costa-rica-tarrazu',
+    name: 'Tarrazú',
+    origin: 'costa-rica',
+    process: 'honey',
+    roast: 'medium',
+    notes: {
+      en: ['Honey', 'Apricot', 'Cane sugar'],
+      sk: ['Med', 'Marhuľa', 'Trstinový cukor'],
+    },
+    price: 1520,
+    weight: 250,
+  },
+  {
+    id: 'brazil-cerrado',
+    name: 'Cerrado Mineiro',
+    origin: 'brazil',
+    process: 'natural',
+    roast: 'dark',
+    notes: {
+      en: ['Dark chocolate', 'Hazelnut', 'Brown sugar'],
+      sk: ['Horká čokoláda', 'Lieskový orech', 'Hnedý cukor'],
+    },
+    price: 1290,
+    weight: 250,
+  },
+  {
+    id: 'indonesia-gayo',
+    name: 'Gayo',
+    origin: 'indonesia',
+    process: 'wet-hulled',
+    roast: 'dark',
+    notes: {
+      en: ['Cedar', 'Dark chocolate', 'Clove'],
+      sk: ['Céder', 'Horká čokoláda', 'Klinček'],
+    },
+    price: 1320,
+    weight: 250,
+  },
+];
