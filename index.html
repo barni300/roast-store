@@ -97,7 +97,109 @@
       </div>
     </section>
 
-    <!-- Catalog, newsletter: stages 6–12 -->
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="catalog__header">
+          <h2 class="catalog__title" id="catalog-title">Our coffee</h2>
+          <p class="catalog__intro">Single origins, each roasted to bring out what makes it different.</p>
+        </div>
+
+        <!-- Three hand-written sample cards: in stage 8 JavaScript renders all of them from js/data/products.js -->
+        <ul class="product-grid">
+          <li>
+            <article class="product-card">
+              <div class="product-card__media" aria-hidden="true">
+                <div class="bag bag--light">
+                  <div class="bag__label">
+                    <span class="bag__brand">ROAST</span>
+                    <span class="bag__name">Yirgacheffe</span>
+                    <span class="bag__origin">Ethiopia</span>
+                    <span class="bag__roast">Light roast</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <p class="product-card__meta">Ethiopia · Washed</p>
+                <h3 class="product-card__title">Yirgacheffe</h3>
+                <p class="product-card__notes">Jasmine · Bergamot · Peach</p>
+                <p class="roast-level roast-level--light">
+                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  Light roast
+                </p>
+                <div class="product-card__footer">
+                  <p class="product-card__price">€14.50 <span class="product-card__weight">/ 250 g</span></p>
+                  <button class="button button--primary button--small" type="button">
+                    Add<span class="visually-hidden"> Yirgacheffe to cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card">
+              <div class="product-card__media" aria-hidden="true">
+                <div class="bag bag--medium">
+                  <div class="bag__label">
+                    <span class="bag__brand">ROAST</span>
+                    <span class="bag__name">Huila</span>
+                    <span class="bag__origin">Colombia</span>
+                    <span class="bag__roast">Medium roast</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <p class="product-card__meta">Colombia · Washed</p>
+                <h3 class="product-card__title">Huila</h3>
+                <p class="product-card__notes">Red apple · Caramel · Cocoa</p>
+                <p class="roast-level roast-level--medium">
+                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  Medium roast
+                </p>
+                <div class="product-card__footer">
+                  <p class="product-card__price">€13.50 <span class="product-card__weight">/ 250 g</span></p>
+                  <button class="button button--primary button--small" type="button">
+                    Add<span class="visually-hidden"> Huila to cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="product-card">
+              <div class="product-card__media" aria-hidden="true">
+                <div class="bag bag--dark">
+                  <div class="bag__label">
+                    <span class="bag__brand">ROAST</span>
+                    <span class="bag__name">Cerrado Mineiro</span>
+                    <span class="bag__origin">Brazil</span>
+                    <span class="bag__roast">Dark roast</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <p class="product-card__meta">Brazil · Natural</p>
+                <h3 class="product-card__title">Cerrado Mineiro</h3>
+                <p class="product-card__notes">Dark chocolate · Hazelnut · Brown sugar</p>
+                <p class="roast-level roast-level--dark">
+                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  Dark roast
+                </p>
+                <div class="product-card__footer">
+                  <p class="product-card__price">€12.90 <span class="product-card__weight">/ 250 g</span></p>
+                  <button class="button button--primary button--small" type="button">
+                    Add<span class="visually-hidden"> Cerrado Mineiro to cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Newsletter: stage 12 -->
   </main>
 
   <footer>
