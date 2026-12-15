@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Reset: removes inconsistent browser defaults so every browser
+   starts from the same baseline.
+   ========================================================================== */
+
+/* Width and height include padding and border. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default outer spacing; we set spacing ourselves. */
+* {
+  margin: 0;
+}
+
+html {
+  /* Stop iOS from enlarging text after the phone is rotated. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  line-height: var(--leading-normal);
+  /* Smoother font rendering on macOS. */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Media are block-level and never overflow their container. */
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* Form controls don't inherit fonts by default; make them inherit. */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Long words and URLs wrap instead of breaking the layout. */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Balanced line breaks for headings, no lonely last word in paragraphs. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Lists that have a class are styled by us (e.g. navigation), not as bullets. */
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+/* Respect the user's OS setting to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

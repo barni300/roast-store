@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Base: default look of plain HTML elements (no classes) using the
+   design tokens from variables.css.
+   ========================================================================== */
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+}
+
+/* ---- Headings ---- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+h1 {
+  font-size: var(--text-4xl);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+/* ---- Links ---- */
+a {
+  color: var(--color-accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+/* ---- Keyboard focus ----
+   :focus-visible shows the ring for keyboard users, not on mouse clicks. */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---- Text selection in brand colors ---- */
+::selection {
+  background-color: var(--color-accent-strong); /* white on it: 6.1:1 */
+  color: var(--color-white);
+}
