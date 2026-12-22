@@ -5,9 +5,11 @@
  * - origin, process and roast are keys, not display text. Filters compare
  *   keys, and the visible labels come from translations (stage 11).
  * - Text a shopper reads (tasting notes) has an English and a Slovak version.
+ * - Each coffee comes in several bag sizes. The first size is the default:
+ *   the catalog card shows it, and its "Add" button adds it.
  * - price is in euro cents (1450 = €14.50). Whole numbers avoid floating-point
  *   errors: in JavaScript 0.1 + 0.2 === 0.30000000000000004.
- * - weight is in grams.
+ * - weight is in grams. A 1 kg bag costs less than four 250 g bags.
  *
  * @typedef {Object} Product
  * @property {string} id          Unique, URL-friendly identifier.
@@ -16,8 +18,11 @@
  * @property {string} process     'washed' | 'natural' | 'honey' | 'wet-hulled'.
  * @property {string} roast       'light' | 'medium' | 'dark'.
  * @property {{en: string[], sk: string[]}} notes  Tasting notes.
- * @property {number} price       Price in euro cents.
+ * @property {Size[]} sizes       Bag sizes, the default first.
+ *
+ * @typedef {Object} Size
  * @property {number} weight      Bag weight in grams.
+ * @property {number} price       Price in euro cents.
  */
 
 /** @type {Product[]} */
@@ -32,8 +37,10 @@ export const products = [
       en: ['Jasmine', 'Bergamot', 'Peach'],
       sk: ['Jazmín', 'Bergamot', 'Broskyňa'],
     },
-    price: 1450,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1450 },
+      { weight: 1000, price: 4990 },
+    ],
   },
   {
     id: 'kenya-nyeri',
@@ -45,8 +52,10 @@ export const products = [
       en: ['Blackcurrant', 'Grapefruit', 'Hibiscus'],
       sk: ['Čierna ríbezľa', 'Grapefruit', 'Ibištek'],
     },
-    price: 1690,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1690 },
+      { weight: 1000, price: 5790 },
+    ],
   },
   {
     id: 'rwanda-nyamasheke',
@@ -58,8 +67,10 @@ export const products = [
       en: ['Strawberry', 'Plum', 'Black tea'],
       sk: ['Jahoda', 'Slivka', 'Čierny čaj'],
     },
-    price: 1580,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1580 },
+      { weight: 1000, price: 5390 },
+    ],
   },
   {
     id: 'colombia-huila',
@@ -71,8 +82,10 @@ export const products = [
       en: ['Red apple', 'Caramel', 'Cocoa'],
       sk: ['Červené jablko', 'Karamel', 'Kakao'],
     },
-    price: 1350,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1350 },
+      { weight: 1000, price: 4590 },
+    ],
   },
   {
     id: 'guatemala-antigua',
@@ -84,8 +97,10 @@ export const products = [
       en: ['Milk chocolate', 'Almond', 'Orange zest'],
       sk: ['Mliečna čokoláda', 'Mandľa', 'Pomarančová kôra'],
     },
-    price: 1390,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1390 },
+      { weight: 1000, price: 4790 },
+    ],
   },
   {
     id: 'costa-rica-tarrazu',
@@ -97,8 +112,10 @@ export const products = [
       en: ['Honey', 'Apricot', 'Cane sugar'],
       sk: ['Med', 'Marhuľa', 'Trstinový cukor'],
     },
-    price: 1520,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1520 },
+      { weight: 1000, price: 5190 },
+    ],
   },
   {
     id: 'brazil-cerrado',
@@ -110,8 +127,10 @@ export const products = [
       en: ['Dark chocolate', 'Hazelnut', 'Brown sugar'],
       sk: ['Horká čokoláda', 'Lieskový orech', 'Hnedý cukor'],
     },
-    price: 1290,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1290 },
+      { weight: 1000, price: 4390 },
+    ],
   },
   {
     id: 'indonesia-gayo',
@@ -123,7 +142,9 @@ export const products = [
       en: ['Cedar', 'Dark chocolate', 'Clove'],
       sk: ['Céder', 'Horká čokoláda', 'Klinček'],
     },
-    price: 1320,
-    weight: 250,
+    sizes: [
+      { weight: 250, price: 1320 },
+      { weight: 1000, price: 4490 },
+    ],
   },
 ];

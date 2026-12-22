@@ -125,6 +125,13 @@
     gap: var(--space-xl);
   }
 
+  /* Product page: bag on the left, details on the right. */
+  .product {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-2xl);
+  }
+
   /* Toasts move to the bottom-right corner, away from the content. */
   .toast-region {
     align-items: flex-end;

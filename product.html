@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- product-details.js replaces the title with the coffee's name -->
+  <title>Coffee — ROAST</title>
+  <meta name="description" data-i18n-attr="content: meta.description" content="ROAST is a specialty coffee store: single-origin beans from around the world, with roast levels, processing methods and tasting notes for every coffee.">
+
+  <!-- Color of the browser toolbar on Android, matching the page background -->
+  <meta name="theme-color" content="#f3efe7">
+
+  <!-- Icons: SVG for modern browsers (sharp at any size), ICO for the rest,
+       and a 180×180 PNG for the iPhone home screen. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!--
+    Open Graph: the preview card that messengers and social networks show
+    when someone shares the link. Their bots don't run JavaScript, so these
+    stay in English. og:image must be a full https address:
+    the bot reads them without knowing which site they came from.
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROAST">
+  <meta property="og:title" content="ROAST — Specialty Coffee Store">
+  <meta property="og:description" content="Single-origin specialty coffee from Ethiopia to Colombia, roasted in small batches. Every bag with its origin, process and tasting notes.">
+  <meta property="og:image" content="https://roast-store-teal.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ROAST: Coffee worth slowing down for. A latte with latte art among roasted coffee beans.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sk_SK">
+  <!-- X (Twitter) reads the og: tags too; this asks for the large image card -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts: open the connection to Google Fonts early, then load DM Sans and Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap">
+
+  <!-- Styles: order matters (tokens → reset → base → layout → components → responsive) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Scripts: type="module" enables import/export and runs after the HTML is parsed -->
+  <script type="module" src="js/product-app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="./">ROAST</a>
+
+      <nav class="site-nav" aria-label="Main" data-i18n-attr="aria-label: nav.label">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+        </button>
+
+        <ul class="site-nav__list" id="site-nav-list">
+          <li><a class="site-nav__link" href="index.html#catalog" data-i18n="nav.shop">Shop</a></li>
+          <li><a class="site-nav__link" href="index.html#newsletter" data-i18n="nav.newsletter">Newsletter</a></li>
+        </ul>
+      </nav>
+
+      <!--
+        Language switch. aria-pressed tells screen readers which language is on.
+        lang="sk" on a button makes a screen reader say "Slovenčina" with Slovak
+        pronunciation. The hidden full name follows the visible code, so the
+        button's name starts with what is on screen.
+      -->
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label: lang.label">
+        <button class="lang-switch__button" type="button" data-lang="en" lang="en" aria-pressed="true">EN<span class="visually-hidden"> English</span></button>
+        <button class="lang-switch__button" type="button" data-lang="sk" lang="sk" aria-pressed="false">SK<span class="visually-hidden"> Slovenčina</span></button>
+      </div>
+
+      <!-- Opens the cart drawer. js/modules/cart.js keeps the label and the count up to date. -->
+      <button class="cart-button" type="button" aria-label="Cart, 0 items" aria-haspopup="dialog" aria-controls="cart-drawer">
+        <svg class="cart-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6 7h12l1 13H5L6 7Z"/>
+          <path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+        <span class="cart-button__count" aria-hidden="true" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container product-page">
+      <!-- Breadcrumb: where this page is in the site. The last item is the
+           current page: aria-current="page" says so to screen readers. -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-attr="aria-label: product.breadcrumb">
+        <ol class="breadcrumbs__list">
+          <li><a href="index.html#catalog" data-i18n="catalog.title">Our coffee</a></li>
+          <li><span class="breadcrumbs__current" aria-current="page"></span></li>
+        </ol>
+      </nav>
+
+      <!-- product-details.js fills this in from js/data/products.js.
+           It stays hidden until then, so no empty layout flashes. -->
+      <article class="product" id="product" hidden>
+        <div class="product__media" aria-hidden="true">
+          <div class="bag">
+            <div class="bag__label">
+              <span class="bag__brand">ROAST</span>
+              <span class="bag__name"></span>
+              <span class="bag__origin"></span>
+              <span class="bag__roast"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product__info">
+          <p class="product__meta"></p>
+          <h1 class="product__title"></h1>
+          <p class="product__notes"></p>
+          <p class="roast-level">
+            <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="roast-level__label"></span>
+          </p>
+          <p class="product__price"></p>
+
+          <form class="product__form" id="product-form">
+            <!-- A group of radio buttons gets a <fieldset> with a <legend>:
+                 screen readers say "Bag size, group" before the options. -->
+            <fieldset class="size-options">
+              <legend class="product__label" data-i18n="product.size">Bag size</legend>
+              <div class="size-options__list" id="size-options"></div>
+            </fieldset>
+
+            <div class="product__field">
+              <label class="product__label" for="product-quantity" data-i18n="product.quantity">Quantity</label>
+              <div class="stepper">
+                <button class="stepper__button" type="button" data-step="-1"
+                        aria-label="Decrease quantity" data-i18n-attr="aria-label: product.decrease">
+                  <span aria-hidden="true">−</span>
+                </button>
+                <input class="stepper__value" type="number" id="product-quantity" name="quantity"
+                       value="1" min="1" max="10" step="1" inputmode="numeric">
+                <button class="stepper__button" type="button" data-step="1"
+                        aria-label="Increase quantity" data-i18n-attr="aria-label: product.increase">
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+
+            <button class="button button--primary product__add" type="submit"></button>
+          </form>
+        </div>
+      </article>
+
+      <!-- Shown instead when the address has no id or an unknown one. -->
+      <section class="product-missing" id="product-missing" hidden>
+        <h1 data-i18n="product.notFound">Coffee not found</h1>
+        <p data-i18n="product.notFoundText">We couldn’t find this coffee. The link may be wrong or out of date.</p>
+        <a class="button button--secondary" href="index.html#catalog" data-i18n="product.notFoundLink">Browse all coffees</a>
+      </section>
+
+      <noscript>
+        <p>Please enable JavaScript to see this coffee.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__about" data-i18n="footer.about">A portfolio project: a demo store, not a real shop. Nothing is sold, sent or saved on a server.</p>
+
+      <ul class="site-footer__links">
+        <li><a href="https://github.com/barni300/roast-store" data-i18n="footer.source">Source code on GitHub</a></li>
+        <li>
+          <span data-i18n="footer.photo">Photo:</span>
+          <a href="https://unsplash.com/photos/XOhI_kW_TaM">Nathan Dumlao</a> / <a href="https://unsplash.com">Unsplash</a>
+        </li>
+      </ul>
+
+      <p class="site-footer__copy">&copy; 2026 ROAST</p>
+    </div>
+  </footer>
+
+  <!--
+    Cart drawer. <dialog> opened with showModal() is a modal window: the page
+    behind it can't be clicked or reached with Tab, Escape closes it, and
+    focus returns to the cart button afterwards. The browser does all of this.
+  -->
+  <dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <!-- tabindex="-1": JS can move focus here, but Tab skips it -->
+        <h2 class="cart-drawer__title" id="cart-title" tabindex="-1" data-i18n="cart.title">Your cart</h2>
+        <button class="cart-drawer__close" type="button" aria-label="Close cart" data-i18n-attr="aria-label: cart.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p data-i18n="cart.empty">Your cart is empty.</p>
+        <a class="button button--secondary" href="index.html#catalog" data-cart-close data-i18n="cart.browse">Browse coffee</a>
+      </div>
+
+      <ul class="cart-drawer__list" id="cart-list"></ul>
+
+      <div class="cart-drawer__footer" id="cart-footer">
+        <p class="cart-drawer__total">
+          <span data-i18n="cart.total">Total</span>
+          <span id="cart-total"></span>
+        </p>
+        <p class="cart-drawer__note" data-i18n="cart.note">This is a demo store: checkout and payment are not available.</p>
+      </div>
+
+      <!-- Announces quantity changes and removals to screen readers -->
+      <p class="visually-hidden" id="cart-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- Blueprint of one cart line, filled in by js/modules/cart.js -->
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <span class="cart-item__swatch" aria-hidden="true"></span>
+      <div class="cart-item__info">
+        <h3 class="cart-item__name"></h3>
+        <p class="cart-item__meta"></p>
+      </div>
+      <p class="cart-item__total"></p>
+      <div class="cart-item__quantity stepper" role="group">
+        <button class="stepper__button" type="button" data-action="decrease">
+          <span aria-hidden="true">−</span>
+        </button>
+        <span class="stepper__value cart-item__count"></span>
+        <button class="stepper__button" type="button" data-action="increase">
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
+      <button class="cart-item__remove" type="button" data-action="remove"></button>
+    </li>
+  </template>
+
+  <!-- Toast notifications. aria-live="polite": screen readers read each new
+       toast after they finish the current sentence. -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>

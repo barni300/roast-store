@@ -55,6 +55,11 @@ export function formatPrice(cents) {
   return priceFormat.format(cents / 100);
 }
 
+/** Grams → bag size: 250 → "250 g", 1000 → "1 kg". */
+export function formatWeight(grams) {
+  return grams >= 1000 ? `${grams / 1000} kg` : `${grams} g`;
+}
+
 /** Lets a module redraw its texts after the language changes. */
 export function onLanguageChange(callback) {
   document.addEventListener(CHANGE_EVENT, callback);

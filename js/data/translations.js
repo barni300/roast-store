@@ -89,6 +89,17 @@ export const translations = {
 
     'toast.added': '{name} added to cart',
     'toast.limit': 'You can add up to {max} bags of {name}.',
+    'toast.addedMany': '{count} × {name} added to cart',
+
+    'product.breadcrumb': 'Breadcrumb',
+    'product.size': 'Bag size',
+    'product.quantity': 'Quantity',
+    'product.decrease': 'Decrease quantity',
+    'product.increase': 'Increase quantity',
+    'product.add': 'Add to cart · {price}',
+    'product.notFound': 'Coffee not found',
+    'product.notFoundText': 'We couldn’t find this coffee. The link may be wrong or out of date.',
+    'product.notFoundLink': 'Browse all coffees',
 
     'newsletter.title': 'Brewing tips, once a month',
     'newsletter.lead': 'Recipes for filter and espresso, and new coffees as soon as they arrive. Nothing else.',
@@ -184,6 +195,17 @@ export const translations = {
 
     'toast.added': 'Pridané do košíka: {name}',
     'toast.limit': 'Z kávy {name} môžete pridať najviac {max} balení.',
+    'toast.addedMany': 'Pridané do košíka: {count} × {name}',
+
+    'product.breadcrumb': 'Navigačná cesta',
+    'product.size': 'Veľkosť balenia',
+    'product.quantity': 'Množstvo',
+    'product.decrease': 'Znížiť množstvo',
+    'product.increase': 'Zvýšiť množstvo',
+    'product.add': 'Pridať do košíka · {price}',
+    'product.notFound': 'Káva sa nenašla',
+    'product.notFoundText': 'Túto kávu sme nenašli. Odkaz je možno nesprávny alebo zastaraný.',
+    'product.notFoundLink': 'Prezrieť všetky kávy',
 
     'newsletter.title': 'Tipy na prípravu raz za mesiac',
     'newsletter.lead': 'Recepty na filter aj espresso a nové kávy hneď, ako dorazia. Nič viac.',
