@@ -6,16 +6,11 @@
  * looked up in products.js, so a price change in the data shows up in
  * carts that were saved before it.
  */
-import { formatPrice } from './catalog.js';
+import { t, formatPrice, onLanguageChange } from './i18n.js';
 import { showToast } from './toast.js';
 
 const STORAGE_KEY = 'roast-cart';
 const MAX_QUANTITY = 10; // per coffee; a sensible limit for a small roastery
-
-/** "1 item", "3 items". Stage 11 replaces this with translations. */
-function countLabel(count) {
-  return `${count} ${count === 1 ? 'item' : 'items'}`;
-}
 
 /**
  * @param {import('../data/products.js').Product[]} products
@@ -90,18 +85,21 @@ export function initCart(products) {
     find('.cart-item__count').textContent = quantity;
 
     // Icon-like buttons need a name that says what they do and to what.
-    find('.cart-item__quantity').setAttribute('aria-label', `Quantity of ${product.name}`);
+    const { name } = product;
+    find('.cart-item__quantity').setAttribute('aria-label', t('cart.quantityOf', { name }));
 
     const decrease = find('[data-action="decrease"]');
-    decrease.setAttribute('aria-label', `Decrease quantity of ${product.name}`);
+    decrease.setAttribute('aria-label', t('cart.decrease', { name }));
     decrease.disabled = quantity <= 1; // use Remove to take the last bag out
 
     const increase = find('[data-action="increase"]');
-    increase.setAttribute('aria-label', `Increase quantity of ${product.name}`);
+    increase.setAttribute('aria-label', t('cart.increase', { name }));
     increase.disabled = quantity >= MAX_QUANTITY;
 
-    // The visible text "Remove" is the start of the name, as WCAG asks.
-    find('[data-action="remove"]').setAttribute('aria-label', `Remove ${product.name}`);
+    // The visible word "Remove" is the start of the name, as WCAG asks.
+    const remove = find('[data-action="remove"]');
+    remove.textContent = t('cart.remove');
+    remove.setAttribute('aria-label', t('cart.removeLabel', { name }));
 
     return fragment;
   }
@@ -114,7 +112,7 @@ export function initCart(products) {
       0,
     );
 
-    el.openButton.setAttribute('aria-label', `Cart, ${countLabel(itemCount)}`);
+    el.openButton.setAttribute('aria-label', t('cart.button', { count: itemCount }));
     el.badge.textContent = itemCount;
     el.badge.hidden = itemCount === 0;
 
@@ -145,7 +143,7 @@ export function initCart(products) {
 
     const item = cart.find((entry) => entry.id === id);
     if (item && item.quantity >= MAX_QUANTITY) {
-      showToast(`You can add up to ${MAX_QUANTITY} bags of ${product.name}.`);
+      showToast(t('toast.limit', { max: MAX_QUANTITY, name: product.name }));
       return;
     }
 
@@ -155,7 +153,7 @@ export function initCart(products) {
       cart.push({ id, quantity: 1 });
     }
     commit();
-    showToast(`${product.name} added to cart`);
+    showToast(t('toast.added', { name: product.name }));
   }
 
   function changeQuantity(id, step) {
@@ -165,13 +163,16 @@ export function initCart(products) {
     // Math.min / Math.max keep the number between 1 and MAX_QUANTITY.
     item.quantity = Math.min(MAX_QUANTITY, Math.max(1, item.quantity + step));
     commit();
-    el.status.textContent = `${productsById.get(id).name}: quantity ${item.quantity}`;
+    el.status.textContent = t('cart.statusQuantity', {
+      name: productsById.get(id).name,
+      count: item.quantity,
+    });
   }
 
   function remove(id) {
     cart = cart.filter((entry) => entry.id !== id);
     commit();
-    el.status.textContent = `${productsById.get(id).name} removed from cart`;
+    el.status.textContent = t('cart.statusRemoved', { name: productsById.get(id).name });
   }
 
   /**
@@ -237,6 +238,9 @@ export function initCart(products) {
       render();
     }
   });
+
+  // New language: the header label, lines and prices are drawn again.
+  onLanguageChange(render);
 
   render();
 }

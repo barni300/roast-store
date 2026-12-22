@@ -4,46 +4,9 @@
  * The card's HTML lives in index.html as <template id="product-card-template">.
  * This module copies that template once per product and fills in the text,
  * so the markup stays in HTML and the logic stays in JavaScript.
+ * Every visible word comes from t(), in the current language.
  */
-
-// TEMPORARY English labels for the data keys. Stage 11 moves them into
-// i18n.js together with the Slovak versions. Exported: filters.js uses
-// them for the select options and the search.
-export const LABELS = {
-  origin: {
-    ethiopia: 'Ethiopia',
-    kenya: 'Kenya',
-    rwanda: 'Rwanda',
-    colombia: 'Colombia',
-    guatemala: 'Guatemala',
-    'costa-rica': 'Costa Rica',
-    brazil: 'Brazil',
-    indonesia: 'Indonesia',
-  },
-  process: {
-    washed: 'Washed',
-    natural: 'Natural',
-    honey: 'Honey',
-    'wet-hulled': 'Wet-hulled',
-  },
-  roast: {
-    light: 'Light roast',
-    medium: 'Medium roast',
-    dark: 'Dark roast',
-  },
-};
-
-// Intl.NumberFormat knows how each locale writes money: symbol, its position,
-// decimal separator. 'en-IE' (English, Ireland) gives "€14.50".
-const priceFormat = new Intl.NumberFormat('en-IE', {
-  style: 'currency',
-  currency: 'EUR',
-});
-
-/** Cents → display price: 1450 → "€14.50". */
-export function formatPrice(cents) {
-  return priceFormat.format(cents / 100);
-}
+import { t, getLanguage, formatPrice } from './i18n.js';
 
 /**
  * Builds one card from the template.
@@ -58,8 +21,9 @@ function createCard(template, product) {
   // Finds an element inside this card only, not in the whole document.
   const find = (selector) => card.querySelector(selector);
 
-  const origin = LABELS.origin[product.origin];
-  const roast = LABELS.roast[product.roast];
+  // Data keys ('ethiopia', 'light') become words in the current language.
+  const origin = t(`origin.${product.origin}`);
+  const roast = t(`roast.${product.roast}`);
 
   // textContent inserts plain text: any "<" in the data is shown as a
   // character and never becomes HTML, so the data cannot break the page.
@@ -68,10 +32,10 @@ function createCard(template, product) {
   find('.bag__origin').textContent = origin;
   find('.bag__roast').textContent = roast;
 
-  find('.product-card__meta').textContent = `${origin} · ${LABELS.process[product.process]}`;
+  find('.product-card__meta').textContent = `${origin} · ${t(`process.${product.process}`)}`;
   find('.product-card__title').textContent = product.name;
-  //   is a non-breaking space: the "·" never starts a new line.
-  find('.product-card__notes').textContent = product.notes.en.join(' · ');
+  // \u00A0 is a non-breaking space: the "·" never starts a new line.
+  find('.product-card__notes').textContent = product.notes[getLanguage()].join('\u00A0· ');
 
   find('.roast-level').classList.add(`roast-level--${product.roast}`);
   find('.roast-level__label').textContent = roast;
@@ -79,16 +43,20 @@ function createCard(template, product) {
   find('.product-card__amount').textContent = formatPrice(product.price);
   find('.product-card__weight').textContent = `/ ${product.weight} g`;
 
-  // The cart (stage 10) reads data-product-id to know which coffee was added.
-  find('.product-card__add').dataset.productId = product.id;
-  find('.product-card__add-name').textContent = product.name;
+  // The cart reads data-product-id to know which coffee was added.
+  // Visible text "Add" is short; the full name for screen readers says
+  // which coffee, and starts with the visible word, as WCAG asks.
+  const add = find('.product-card__add');
+  add.dataset.productId = product.id;
+  add.textContent = t('card.add');
+  add.setAttribute('aria-label', t('card.addLabel', { name: product.name }));
 
   return card;
 }
 
 /**
  * Replaces the grid's content with one card per product.
- * Stage 9 calls it again with a filtered and sorted list.
+ * filters.js calls it on every search, filter, sort or language change.
  * @param {import('../data/products.js').Product[]} list
  */
 export function renderCatalog(list) {

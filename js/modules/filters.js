@@ -6,26 +6,33 @@
  * render it again. Nothing is remembered between changes, so the page can
  * never get out of sync with what the form shows.
  */
-import { LABELS, renderCatalog } from './catalog.js';
+import { renderCatalog } from './catalog.js';
+import { t, getLanguage, onLanguageChange } from './i18n.js';
+
+// Roast levels in their natural order, for the Roast select.
+const ROASTS = ['light', 'medium', 'dark'];
 
 /**
  * Prepares text for comparison: lower case and without accents,
- * so "tarrazu" finds "Tarrazú" and "KENYA" finds "Kenya".
+ * so "tarrazu" finds "Tarrazú" and "cokolada" finds "čokoláda".
  * NFD splits "ú" into "u" + a combining accent (U+0301); the regular
  * expression then removes every combining accent (U+0300–U+036F).
  */
 function normalize(text) {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-/** All the text a shopper might search for in one product, as one string. */
+/**
+ * All the text a shopper might search for in one product, as one string.
+ * Only the current language: the search finds what the page shows.
+ */
 function searchableText(product) {
   return normalize([
     product.name,
-    LABELS.origin[product.origin],
-    LABELS.process[product.process],
-    LABELS.roast[product.roast],
-    ...product.notes.en,
+    t(`origin.${product.origin}`),
+    t(`process.${product.process}`),
+    t(`roast.${product.roast}`),
+    ...product.notes[getLanguage()],
   ].join(' '));
 }
 
@@ -71,16 +78,24 @@ function readCriteria(form) {
 
 /** Text for the status line above the grid. */
 function describeCount(shown, total) {
-  if (shown === 0) return 'No coffee matches your search. Try another word or clear the filters.';
-  if (shown === total) return `${total} coffees`;
-  return `Showing ${shown} of ${total} coffees`;
+  if (shown === 0) return t('filters.none');
+  if (shown === total) return t('filters.countAll', { count: total });
+  return t('filters.countSome', { shown, total });
 }
 
-/** Adds an <option> for each [value, text] pair, after the "All …" option. */
-function addOptions(select, entries) {
+/**
+ * Fills a select with [value, text] pairs after its first "All …" option.
+ * Called again on a language change, so it first removes the old ones,
+ * and keeps the shopper's choice.
+ */
+function setOptions(select, entries) {
+  const chosen = select.value;
+  // options.length = 1 removes every option except the first.
+  select.options.length = 1;
   for (const [value, text] of entries) {
     select.append(new Option(text, value));
   }
+  select.value = chosen;
 }
 
 /**
@@ -100,18 +115,24 @@ export function initFilters(products) {
   // form.elements gives the controls by their name attribute.
   const { search, origin, roast } = form.elements;
 
-  // Origins: only countries that are in the data, sorted by their name.
-  // new Set(...) removes duplicates (three coffees can share a country).
+  // Only countries that are in the data. new Set(...) removes duplicates
+  // (three coffees can share a country).
   const originKeys = [...new Set(products.map((product) => product.origin))];
-  addOptions(
-    origin,
-    originKeys
-      .map((key) => [key, LABELS.origin[key]])
-      .sort((a, b) => a[1].localeCompare(b[1])),
-  );
 
-  // Roasts keep their natural order: light, medium, dark.
-  addOptions(roast, Object.entries(LABELS.roast));
+  /** Option texts in the current language. */
+  function fillOptions() {
+    // Countries sorted by their name in the current language:
+    // "Brazil, Colombia…" in English, "Brazília, Etiópia…" in Slovak.
+    // localeCompare with the language knows its alphabet (č after c).
+    const lang = getLanguage();
+    setOptions(
+      origin,
+      originKeys
+        .map((key) => [key, t(`origin.${key}`)])
+        .sort((a, b) => a[1].localeCompare(b[1], lang)),
+    );
+    setOptions(roast, ROASTS.map((key) => [key, t(`roast.${key}`)]));
+  }
 
   function update() {
     const criteria = readCriteria(form);
@@ -142,5 +163,12 @@ export function initFilters(products) {
     search.focus();
   });
 
+  // New language: new option texts, cards and count. Filters stay as chosen.
+  onLanguageChange(() => {
+    fillOptions();
+    update();
+  });
+
+  fillOptions();
   update();
 }
