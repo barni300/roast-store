@@ -1,0 +1,5 @@
+# Rules for search engine crawlers: everything on this site may be indexed.
+User-agent: *
+Allow: /
+
+Sitemap: https://roast-store-teal.vercel.app/sitemap.xml
