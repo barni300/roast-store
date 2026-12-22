@@ -39,10 +39,13 @@ roast-store/
 ├── index.html              # Home page: hero, catalog, newsletter; card and cart line templates
 ├── product.html            # One template for every coffee: product.html?id=…
 ├── favicon.ico, robots.txt, sitemap.xml
+├── vercel.json             # Hosting config: long cache for the fonts
 ├── assets/
 │   ├── images/             # Hero photo (WebP, two crops × three sizes), Open Graph image
-│   └── icons/              # SVG favicon, Apple touch icon
+│   ├── icons/              # SVG favicon, Apple touch icon
+│   └── fonts/              # DM Sans and Playfair Display (WOFF2) with their licenses
 ├── css/                    # Loaded in this order:
+│   ├── fonts.css           # @font-face rules for the self-hosted fonts
 │   ├── variables.css       # Design tokens: colors, fonts, spacing, motion
 │   ├── reset.css           # Consistent browser defaults, reduced motion
 │   ├── base.css            # Plain elements: body, headings, links, focus
@@ -85,6 +88,13 @@ roast-store/
 
 **Event delegation.** One click listener on the document serves every "Add" button, in the catalog and in "You may also like", including cards drawn later by the filters. The same goes for the controls inside the cart.
 
+## Performance and privacy
+
+- **No third-party requests.** Fonts are served from the site itself instead of Google Fonts: no extra connections before the text appears, and no visitor's IP address goes to Google.
+- **Variable fonts, split by characters.** Each font is one WOFF2 file per character set that holds every weight. `unicode-range` makes the browser download the Central European set (č, ľ, ť, ž…) only when the text needs it: Playfair's only for Slovak headings. The two files every page needs are preloaded.
+- **Caching.** `vercel.json` lets browsers keep the fonts for a year (`immutable`). A changed font file must get a new name.
+- Responsive hero image in WebP (`<picture>`, two crops × three sizes), no JavaScript framework, nothing to download before the page works.
+
 ## Accessibility
 
 - Semantic landmarks and headings (one `h1`, then `h2` per section, `h3` per card), a skip link, `lang` that follows the chosen language.
@@ -119,4 +129,4 @@ The repository is connected to Vercel: every push to `main` deploys to productio
 ## Credits
 
 - Hero photo by [Nathan Dumlao](https://unsplash.com/photos/XOhI_kW_TaM) on [Unsplash](https://unsplash.com) ([Unsplash License](https://unsplash.com/license)).
-- Fonts: [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) from Google Fonts (SIL Open Font License).
+- Fonts: [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [Playfair Display](https://fonts.google.com/specimen/Playfair+Display), [SIL Open Font License 1.1](assets/fonts/), served from this site.
