@@ -26,6 +26,11 @@ export function getLanguage() {
   return current;
 }
 
+/** The locale of the current language ('en-IE' or 'sk-SK'), for Intl. */
+export function getLocale() {
+  return LOCALES[current];
+}
+
 /**
  * Returns the translated text for a key.
  * params fill the {placeholders}; params.count also picks the plural form.

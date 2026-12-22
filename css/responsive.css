@@ -126,10 +126,20 @@
   }
 
   /* Product page: bag on the left, details on the right. */
-  .product {
+  .product__hero {
     grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: var(--space-2xl);
+  }
+
+  /* About and flavour side by side; brewing below across the full width. */
+  .product__details {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-2xl);
+  }
+
+  .product-section--wide {
+    grid-column: 1 / -1; /* from the first to the last grid line */
   }
 
   /* Toasts move to the bottom-right corner, away from the content. */
