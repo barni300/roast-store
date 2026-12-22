@@ -234,8 +234,12 @@
   color: var(--color-text-muted-strong);
 }
 
-/* ---- Product card ---- */
+/* ---- Product card ----
+   Base styles are for a NARROW card (about 160px, two columns on a phone).
+   The wide version is in responsive.css: a container query switches it
+   on by the card's own width, not the screen width. */
 .product-card {
+  container: card / inline-size; /* name "card", measured by width */
   display: flex;
   flex-direction: column;
   height: 100%; /* equal height in a grid row, so footers line up */
@@ -254,33 +258,39 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: var(--space-xs);
-  padding-top: var(--space-md);
+  gap: var(--space-2xs);
+  padding-top: var(--space-sm);
 }
 
 .product-card__meta {
-  font-size: var(--text-sm);
+  font-size: 0.75rem;
   font-weight: var(--weight-medium);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-accent-strong);
 }
 
+.product-card__title {
+  font-size: var(--text-lg);
+}
+
 .product-card__notes {
+  font-size: var(--text-sm);
   color: var(--color-text-muted-strong);
 }
 
+/* Narrow card: price on top, full-width button below. */
 .product-card__footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-xs);
   margin-top: auto; /* push the price row to the bottom of the card */
   padding-top: var(--space-sm);
 }
 
 .product-card__price {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: var(--weight-bold);
 }
 
@@ -328,12 +338,29 @@
   position: relative;
   display: flex;
   align-items: center;
-  width: 56%;
+  width: 58%;
   aspect-ratio: 3 / 4;
   padding: 16cqi 5cqi 8cqi;
   background-color: var(--bag-color);
   border-radius: 1.5cqi 1.5cqi 3cqi 3cqi;
   box-shadow: 0 6cqi 10cqi -6cqi rgb(41 37 31 / 0.5);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Lift the bag when the card is hovered (mouse only) or a button in it
+   has keyboard focus. Reduced motion makes this instant (reset.css). */
+@media (hover: hover) {
+  .product-card:hover .bag {
+    transform: translateY(-4%);
+    box-shadow: 0 10cqi 14cqi -8cqi rgb(41 37 31 / 0.45);
+  }
+}
+
+.product-card:focus-within .bag {
+  transform: translateY(-4%);
+  box-shadow: 0 10cqi 14cqi -8cqi rgb(41 37 31 / 0.45);
 }
 
 /* Heat-sealed top strip: thin vertical lines from a repeating gradient. */

@@ -3,6 +3,41 @@
    Breakpoints are in rem so they follow the user's font-size setting.
    ========================================================================== */
 
+/* ---- Product card: wide version (container query) ----
+   Applies when the CARD is at least 15rem (240px) wide, wherever it is:
+   tablet columns, desktop columns, or a future cart or "related" list. */
+@container card (min-width: 15rem) {
+  .product-card__body {
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+  }
+
+  .product-card__meta {
+    font-size: var(--text-sm);
+    letter-spacing: 0.1em;
+  }
+
+  .product-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .product-card__notes {
+    font-size: var(--text-base);
+  }
+
+  /* Price on the left, button on the right. */
+  .product-card__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .product-card__price {
+    font-size: var(--text-lg);
+  }
+}
+
 /* ---- Tablet and up: 768px ---- */
 @media (min-width: 48rem) {
   :root {
@@ -56,5 +91,16 @@
 
   .catalog {
     padding-block: var(--space-3xl);
+  }
+
+  .product-grid {
+    gap: var(--space-xl) var(--space-md);
+  }
+}
+
+/* ---- Desktop: 1024px ---- */
+@media (min-width: 64rem) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
