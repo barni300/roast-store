@@ -38,12 +38,17 @@
   <!-- X (Twitter) reads the og: tags too; this asks for the large image card -->
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: open the connection to Google Fonts early, then load DM Sans and Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap">
+  <!-- Fonts live in assets/fonts (see css/fonts.css). The browser normally
+       finds out it needs a font only after it has read the CSS; preload
+       starts the two fonts every page uses right away.
+       crossorigin is required even on our own domain: fonts are always
+       fetched in CORS mode, and without it the preload would not be reused
+       and the font would download twice. -->
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Styles: order matters (tokens → reset → base → layout → components → responsive) -->
+  <!-- Styles: order matters (fonts → tokens → reset → base → layout → components → responsive) -->
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/base.css">
