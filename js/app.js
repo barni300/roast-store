@@ -4,7 +4,10 @@
 import { products } from './data/products.js';
 import { initNavigation } from './modules/navigation.js';
 import { initFilters } from './modules/filters.js';
+import { initCart } from './modules/cart.js';
 
 initNavigation();
 // Sets up search, filters and sort, then renders the catalog (catalog.js).
 initFilters(products);
+// Cart drawer, header count and LocalStorage; shows toasts (toast.js).
+initCart(products);

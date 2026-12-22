@@ -43,13 +43,13 @@
         </ul>
       </nav>
 
-      <!-- Opens the cart drawer in stage 10 -->
-      <button class="cart-button" type="button" aria-label="Cart, 0 items">
+      <!-- Opens the cart drawer. js/modules/cart.js keeps the label and the count up to date. -->
+      <button class="cart-button" type="button" aria-label="Cart, 0 items" aria-haspopup="dialog" aria-controls="cart-drawer">
         <svg class="cart-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d="M6 7h12l1 13H5L6 7Z"/>
           <path d="M9 7a3 3 0 0 1 6 0"/>
         </svg>
-        <span class="cart-button__count" aria-hidden="true">0</span>
+        <span class="cart-button__count" aria-hidden="true" hidden>0</span>
       </button>
     </div>
   </header>
@@ -199,5 +199,68 @@
       <p>&copy; 2026 ROAST</p>
     </div>
   </footer>
+
+  <!--
+    Cart drawer. <dialog> opened with showModal() is a modal window: the page
+    behind it can't be clicked or reached with Tab, Escape closes it, and
+    focus returns to the cart button afterwards. The browser does all of this.
+  -->
+  <dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <!-- tabindex="-1": JS can move focus here, but Tab skips it -->
+        <h2 class="cart-drawer__title" id="cart-title" tabindex="-1">Your cart</h2>
+        <button class="cart-drawer__close" type="button" aria-label="Close cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>Your cart is empty.</p>
+        <a class="button button--secondary" href="#catalog" data-cart-close>Browse coffee</a>
+      </div>
+
+      <ul class="cart-drawer__list" id="cart-list"></ul>
+
+      <div class="cart-drawer__footer" id="cart-footer">
+        <p class="cart-drawer__total">
+          <span>Total</span>
+          <span id="cart-total"></span>
+        </p>
+        <p class="cart-drawer__note">This is a demo store: checkout and payment are not available.</p>
+      </div>
+
+      <!-- Announces quantity changes and removals to screen readers -->
+      <p class="visually-hidden" id="cart-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- Blueprint of one cart line, filled in by js/modules/cart.js -->
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <span class="cart-item__swatch" aria-hidden="true"></span>
+      <div class="cart-item__info">
+        <h3 class="cart-item__name"></h3>
+        <p class="cart-item__meta"></p>
+      </div>
+      <p class="cart-item__total"></p>
+      <div class="cart-item__quantity" role="group">
+        <button class="cart-item__step" type="button" data-action="decrease">
+          <span aria-hidden="true">−</span>
+        </button>
+        <span class="cart-item__count"></span>
+        <button class="cart-item__step" type="button" data-action="increase">
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
+      <button class="cart-item__remove" type="button" data-action="remove">Remove</button>
+    </li>
+  </template>
+
+  <!-- Toast notifications. aria-live="polite": screen readers read each new
+       toast after they finish the current sentence. -->
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
 </body>
 </html>
