@@ -21,12 +21,14 @@ html {
 }
 
 /* ---- Product grid ----
-   auto-fill + minmax: as many columns as fit, each at least 15rem wide.
-   No media queries needed: 1 column on phones, 2–4 on wider screens. */
+   Explicit column counts: 2 on phones and tablets, 4 on desktops
+   (responsive.css). 8 products fill full rows: 2 × 4 or 4 × 2.
+   minmax(0, 1fr) instead of 1fr lets a column shrink below its content's
+   width, so a long word can't push the grid wider than the screen. */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: var(--space-xl) var(--space-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--space-sm);
 }
 
 /* ---- Site header ---- */
