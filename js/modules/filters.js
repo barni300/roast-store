@@ -59,9 +59,11 @@ function filterProducts(list, { search, origin, roast }) {
  * a copy made with the spread syntax [...list].
  */
 function sortProducts(list, sort) {
+  // Compare the default (first) bag size: the price the card shows.
+  const price = (product) => product.sizes[0].price;
   const sorted = [...list];
-  if (sort === 'price-asc') sorted.sort((a, b) => a.price - b.price);
-  if (sort === 'price-desc') sorted.sort((a, b) => b.price - a.price);
+  if (sort === 'price-asc') sorted.sort((a, b) => price(a) - price(b));
+  if (sort === 'price-desc') sorted.sort((a, b) => price(b) - price(a));
   return sorted;
 }
 

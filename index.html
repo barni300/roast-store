@@ -217,7 +217,7 @@
               </div>
               <div class="product-card__body">
                 <p class="product-card__meta"></p>
-                <h3 class="product-card__title"></h3>
+                <h3 class="product-card__title"><a class="product-card__link"></a></h3>
                 <p class="product-card__notes"></p>
                 <p class="roast-level">
                   <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -335,12 +335,12 @@
         <p class="cart-item__meta"></p>
       </div>
       <p class="cart-item__total"></p>
-      <div class="cart-item__quantity" role="group">
-        <button class="cart-item__step" type="button" data-action="decrease">
+      <div class="cart-item__quantity stepper" role="group">
+        <button class="stepper__button" type="button" data-action="decrease">
           <span aria-hidden="true">−</span>
         </button>
-        <span class="cart-item__count"></span>
-        <button class="cart-item__step" type="button" data-action="increase">
+        <span class="stepper__value cart-item__count"></span>
+        <button class="stepper__button" type="button" data-action="increase">
           <span aria-hidden="true">+</span>
         </button>
       </div>

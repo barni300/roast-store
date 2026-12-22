@@ -498,6 +498,7 @@
    on by the card's own width, not the screen width. */
 .product-card {
   container: card / inline-size; /* name "card", measured by width */
+  position: relative; /* the stretched title link covers the card */
   display: flex;
   flex-direction: column;
   height: 100%; /* equal height in a grid row, so footers line up */
@@ -505,6 +506,10 @@
 
 .product-card__media {
   container-type: inline-size; /* children can size themselves with cqi units */
+  /* A separate stacking context: the bag label's z-index: 1 now only
+     counts inside the picture, so the card's stretched link stays above it
+     and a click on the bag opens the coffee's page. */
+  isolation: isolate;
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1;
@@ -528,8 +533,44 @@
   color: var(--color-accent-strong);
 }
 
+/* The whole card is clickable, but there is only one link, in the title.
+   Its ::after covers the card (the card is position: relative), so a click
+   on the bag or the notes opens the page too. Screen readers and Tab still
+   meet one plain link with the coffee's name. */
 .product-card__title {
   font-size: var(--text-lg);
+}
+
+.product-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.product-card__link:hover {
+  color: var(--color-accent-strong);
+}
+
+/* The focus ring goes around the whole card, the link's real click area. */
+.product-card__link:focus-visible {
+  outline: none;
+}
+
+.product-card__link:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* The Add button sits above the stretched link, so it gets its own clicks. */
+.product-card__add {
+  position: relative;
+  z-index: 1;
 }
 
 .product-card__notes {
@@ -751,6 +792,58 @@
   text-align: center;
 }
 
+/* ---- Stepper: − 2 + in one rounded outline ----
+   Used in the cart lines and on the product page. The value is a <span>
+   in the cart and an <input> on the product page; both get .stepper__value. */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-full);
+}
+
+.stepper__button {
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--text-lg);
+  line-height: 1;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.stepper__button:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+}
+
+.stepper__button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.stepper__value {
+  width: 3ch; /* room for "10" without the control changing width */
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+/* A number field shows up/down arrows; the − and + buttons replace them. */
+.stepper__value::-webkit-inner-spin-button,
+.stepper__value::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+input.stepper__value {
+  appearance: textfield; /* Firefox: no arrows */
+  border-radius: var(--radius-sm);
+}
+
 /* ---- Cart drawer ----
    A <dialog> is centered by default. Here it becomes a full-height panel
    on the right edge: margin-left: auto pushes it right. */
@@ -922,41 +1015,10 @@
   font-weight: var(--weight-bold);
 }
 
-/* − 2 + in one rounded outline. */
+/* The quantity control's place in the cart line; its look is .stepper. */
 .cart-item__quantity {
   grid-area: quantity;
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--color-text-muted);
-  border-radius: var(--radius-full);
-}
-
-.cart-item__step {
-  width: 44px;
-  height: 40px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: var(--radius-full);
-  font-size: var(--text-lg);
-  line-height: 1;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.cart-item__step:hover:not(:disabled) {
-  background-color: var(--color-bg-secondary);
-}
-
-.cart-item__step:disabled {
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-}
-
-.cart-item__count {
-  min-width: 2ch; /* "10" doesn't make the control jump wider */
-  font-weight: var(--weight-medium);
-  text-align: center;
 }
 
 /* Same link look as "Clear filters". */
@@ -1025,4 +1087,172 @@
     opacity: 0;
     transform: translateY(0.5rem);
   }
+}
+
+/* ---- Product page ---- */
+.product-page {
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+/* Breadcrumb: Our coffee / Nyeri */
+.breadcrumbs {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* The "/" between items is decoration. The second content line gives it
+   empty alternative text ("/" / ""), so screen readers skip it; browsers
+   that don't know this syntax use the first line. */
+.breadcrumbs__list > li + li::before {
+  content: "/";
+  content: "/" / "";
+  margin-inline-end: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs__current {
+  color: var(--color-text);
+}
+
+/* Mobile: the bag above the details. Tablet and up: side by side. */
+.product {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* Same frame as on the card: the bag sizes itself with cqi units. */
+.product__media {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.product__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.product__meta {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
+.product__title {
+  font-size: var(--text-4xl);
+}
+
+.product__notes {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted-strong);
+}
+
+.product__price {
+  margin-top: var(--space-sm);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+}
+
+.product__weight {
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted-strong);
+}
+
+.product__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.product__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  padding: 0; /* a <legend> has padding by default */
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted-strong);
+}
+
+.product__field .stepper__value {
+  height: 40px;
+}
+
+/* ---- Bag size options: radio buttons drawn as two cards ---- */
+.size-options {
+  min-width: 0; /* a <fieldset> doesn't shrink by default */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.size-options__list {
+  position: relative; /* keeps the visually hidden radios inside */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.size-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: 0.75rem 1rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.size-option:hover {
+  border-color: var(--color-text);
+}
+
+.size-option__weight {
+  font-weight: var(--weight-bold);
+}
+
+.size-option__price {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted-strong);
+}
+
+/* The chosen size: a dark border twice as thick. "+" means "the label
+   right after a checked input". Thickness, not only color, shows the choice. */
+.size-option__input:checked + .size-option {
+  border-color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+/* The radio itself is hidden, so its keyboard focus is shown on the label. */
+.size-option__input:focus-visible + .size-option {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---- Unknown coffee ---- */
+.product-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+}
+
+.product-missing h1 {
+  font-size: var(--text-3xl);
 }

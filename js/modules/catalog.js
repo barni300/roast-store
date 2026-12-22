@@ -6,7 +6,13 @@
  * so the markup stays in HTML and the logic stays in JavaScript.
  * Every visible word comes from t(), in the current language.
  */
-import { t, getLanguage, formatPrice } from './i18n.js';
+import { t, getLanguage, formatPrice, formatWeight } from './i18n.js';
+
+/** Address of a coffee's own page: product.html?id=kenya-nyeri */
+export function productUrl(product) {
+  // encodeURIComponent makes any text safe inside a URL (spaces, &, ?).
+  return `product.html?id=${encodeURIComponent(product.id)}`;
+}
 
 /**
  * Builds one card from the template.
@@ -33,17 +39,24 @@ function createCard(template, product) {
   find('.bag__roast').textContent = roast;
 
   find('.product-card__meta').textContent = `${origin} · ${t(`process.${product.process}`)}`;
-  find('.product-card__title').textContent = product.name;
+  // The name is a link to the coffee's page. CSS stretches its click
+  // area over the whole card, so the bag and the notes are clickable too.
+  const link = find('.product-card__link');
+  link.href = productUrl(product);
+  link.textContent = product.name;
   // \u00A0 is a non-breaking space: the "·" never starts a new line.
   find('.product-card__notes').textContent = product.notes[getLanguage()].join('\u00A0· ');
 
   find('.roast-level').classList.add(`roast-level--${product.roast}`);
   find('.roast-level__label').textContent = roast;
 
-  find('.product-card__amount').textContent = formatPrice(product.price);
-  find('.product-card__weight').textContent = `/ ${product.weight} g`;
+  // The card shows the default (first) bag size.
+  const [size] = product.sizes;
+  find('.product-card__amount').textContent = formatPrice(size.price);
+  find('.product-card__weight').textContent = `/ ${formatWeight(size.weight)}`;
 
-  // The cart reads data-product-id to know which coffee was added.
+  // The cart reads data-product-id to know which coffee was added
+  // (in the default size).
   // Visible text "Add" is short; the full name for screen readers says
   // which coffee, and starts with the visible word, as WCAG asks.
   const add = find('.product-card__add');

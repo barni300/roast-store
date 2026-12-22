@@ -2,22 +2,30 @@
  * Cart: adding, changing and removing products, the cart drawer,
  * the count on the header button, and saving everything in LocalStorage.
  *
- * The cart stores only { id, quantity } pairs. Name and price are always
- * looked up in products.js, so a price change in the data shows up in
- * carts that were saved before it.
+ * A cart line is one coffee in one bag size: "Nyeri, 250 g" and
+ * "Nyeri, 1 kg" are two lines. The cart stores only
+ * { id, weight, quantity }. Name and price are always looked up in
+ * products.js, so a price change in the data shows up in carts that were
+ * saved before it.
+ *
+ * Works on every page that has the header and the drawer: the catalog
+ * adds through its "Add" buttons, the product page through the add()
+ * function that initCart() returns.
  */
-import { t, formatPrice, onLanguageChange } from './i18n.js';
+import { t, formatPrice, formatWeight, onLanguageChange } from './i18n.js';
 import { showToast } from './toast.js';
 
 const STORAGE_KEY = 'roast-cart';
-const MAX_QUANTITY = 10; // per coffee; a sensible limit for a small roastery
+// Per line; a sensible limit for a small roastery. Exported: the product
+// page's quantity field uses the same limit.
+export const MAX_QUANTITY = 10;
 
 /**
  * @param {import('../data/products.js').Product[]} products
+ * @returns {{ add: (id: string, weight?: number, quantity?: number) => void }}
  */
 export function initCart(products) {
   const el = {
-    grid: document.getElementById('product-grid'),
     openButton: document.querySelector('.cart-button'),
     badge: document.querySelector('.cart-button__count'),
     dialog: document.getElementById('cart-drawer'),
@@ -31,12 +39,22 @@ export function initCart(products) {
     template: document.getElementById('cart-item-template'),
   };
   // Object.values gives the elements as an array; if any is missing, stop.
-  if (Object.values(el).some((element) => !element)) return;
+  // add() still exists, so the page calling it doesn't break.
+  if (Object.values(el).some((element) => !element)) return { add() {} };
 
   // A Map finds a product by id directly, without searching the whole array.
   const productsById = new Map(products.map((product) => [product.id, product]));
 
-  /** @type {{id: string, quantity: number}[]} */
+  /** The size object of a product, or undefined if it has no such size. */
+  const sizeOf = (product, weight) => product?.sizes.find((size) => size.weight === weight);
+
+  /** How a line is named in messages: "Nyeri (1 kg)". */
+  const lineName = (product, weight) => `${product.name} (${formatWeight(weight)})`;
+
+  /** The cart line for a coffee in a size, if it is in the cart. */
+  const findLine = (id, weight) => cart.find((line) => line.id === id && line.weight === weight);
+
+  /** @type {{id: string, weight: number, quantity: number}[]} */
   let cart = loadCart();
 
   // ---- Saving and loading -------------------------------------------------
@@ -51,10 +69,20 @@ export function initCart(products) {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!Array.isArray(saved)) return [];
 
-      return saved
-        .filter((item) => productsById.has(item?.id)
-          && Number.isInteger(item.quantity) && item.quantity > 0)
-        .map((item) => ({ id: item.id, quantity: Math.min(item.quantity, MAX_QUANTITY) }));
+      const lines = [];
+      for (const item of saved) {
+        const product = productsById.get(item?.id);
+        // Carts saved before bag sizes existed have no weight: they
+        // contained the default size, so we read them that way.
+        const weight = item?.weight ?? product?.sizes[0].weight;
+        const valid = sizeOf(product, weight)
+          && Number.isInteger(item.quantity) && item.quantity > 0
+          && !lines.some((line) => line.id === item.id && line.weight === weight);
+        if (valid) {
+          lines.push({ id: item.id, weight, quantity: Math.min(item.quantity, MAX_QUANTITY) });
+        }
+      }
+      return lines;
     } catch {
       // Invalid JSON or storage blocked by the browser: start with an empty cart.
       return [];
@@ -72,20 +100,24 @@ export function initCart(products) {
   // ---- Drawing --------------------------------------------------------------
 
   /** Builds one cart line from the template. */
-  function createItem({ id, quantity }) {
+  function createLine({ id, weight, quantity }) {
     const product = productsById.get(id);
+    const size = sizeOf(product, weight);
     const fragment = el.template.content.cloneNode(true);
     const find = (selector) => fragment.querySelector(selector);
 
-    find('.cart-item').dataset.productId = id;
+    const row = find('.cart-item');
+    row.dataset.productId = id;
+    row.dataset.weight = weight;
+
     find('.cart-item__swatch').classList.add(`bag--${product.roast}`);
     find('.cart-item__name').textContent = product.name;
-    find('.cart-item__meta').textContent = `${formatPrice(product.price)} · ${product.weight} g`;
-    find('.cart-item__total').textContent = formatPrice(product.price * quantity);
+    find('.cart-item__meta').textContent = `${formatPrice(size.price)} · ${formatWeight(weight)}`;
+    find('.cart-item__total').textContent = formatPrice(size.price * quantity);
     find('.cart-item__count').textContent = quantity;
 
     // Icon-like buttons need a name that says what they do and to what.
-    const { name } = product;
+    const name = lineName(product, weight);
     find('.cart-item__quantity').setAttribute('aria-label', t('cart.quantityOf', { name }));
 
     const decrease = find('[data-action="decrease"]');
@@ -106,9 +138,9 @@ export function initCart(products) {
 
   /** Brings the header button and the drawer in line with `cart`. */
   function render() {
-    const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const itemCount = cart.reduce((sum, line) => sum + line.quantity, 0);
     const totalCents = cart.reduce(
-      (sum, item) => sum + productsById.get(item.id).price * item.quantity,
+      (sum, line) => sum + sizeOf(productsById.get(line.id), line.weight).price * line.quantity,
       0,
     );
 
@@ -117,8 +149,8 @@ export function initCart(products) {
     el.badge.hidden = itemCount === 0;
 
     const fragment = document.createDocumentFragment();
-    for (const item of cart) {
-      fragment.append(createItem(item));
+    for (const line of cart) {
+      fragment.append(createLine(line));
     }
     el.list.replaceChildren(fragment);
 
@@ -137,42 +169,54 @@ export function initCart(products) {
 
   // ---- Changing the cart -----------------------------------------------------
 
-  function add(id) {
+  /**
+   * Adds bags of one coffee in one size. Without a weight: the default
+   * size. A line never goes above MAX_QUANTITY: what doesn't fit is not
+   * added, and a toast says so.
+   */
+  function add(id, weight, quantity = 1) {
     const product = productsById.get(id);
-    if (!product) return;
+    const bagWeight = weight ?? product?.sizes[0].weight;
+    if (!sizeOf(product, bagWeight)) return;
 
-    const item = cart.find((entry) => entry.id === id);
-    if (item && item.quantity >= MAX_QUANTITY) {
-      showToast(t('toast.limit', { max: MAX_QUANTITY, name: product.name }));
-      return;
+    const name = lineName(product, bagWeight);
+    const line = findLine(id, bagWeight);
+    const room = MAX_QUANTITY - (line?.quantity ?? 0);
+    const added = Math.min(quantity, room);
+
+    if (added > 0) {
+      if (line) {
+        line.quantity += added;
+      } else {
+        cart.push({ id, weight: bagWeight, quantity: added });
+      }
+      commit();
+      showToast(added === 1
+        ? t('toast.added', { name })
+        : t('toast.addedMany', { name, count: added }));
     }
 
-    if (item) {
-      item.quantity += 1;
-    } else {
-      cart.push({ id, quantity: 1 });
+    if (added < quantity) {
+      showToast(t('toast.limit', { max: MAX_QUANTITY, name }));
     }
-    commit();
-    showToast(t('toast.added', { name: product.name }));
   }
 
-  function changeQuantity(id, step) {
-    const item = cart.find((entry) => entry.id === id);
-    if (!item) return;
-
+  function changeQuantity(line, step) {
     // Math.min / Math.max keep the number between 1 and MAX_QUANTITY.
-    item.quantity = Math.min(MAX_QUANTITY, Math.max(1, item.quantity + step));
+    line.quantity = Math.min(MAX_QUANTITY, Math.max(1, line.quantity + step));
     commit();
     el.status.textContent = t('cart.statusQuantity', {
-      name: productsById.get(id).name,
-      count: item.quantity,
+      name: lineName(productsById.get(line.id), line.weight),
+      count: line.quantity,
     });
   }
 
-  function remove(id) {
-    cart = cart.filter((entry) => entry.id !== id);
+  function remove(line) {
+    cart = cart.filter((entry) => entry !== line);
     commit();
-    el.status.textContent = t('cart.statusRemoved', { name: productsById.get(id).name });
+    el.status.textContent = t('cart.statusRemoved', {
+      name: lineName(productsById.get(line.id), line.weight),
+    });
   }
 
   /**
@@ -180,8 +224,10 @@ export function initCart(products) {
    * went with it. Put focus on the same button in the new line; if it is
    * gone or disabled, on the "+" button; if the line is gone, on the title.
    */
-  function restoreFocus(action, id) {
-    const row = el.list.querySelector(`[data-product-id="${CSS.escape(id)}"]`);
+  function restoreFocus(action, id, weight) {
+    const row = el.list.querySelector(
+      `[data-product-id="${CSS.escape(id)}"][data-weight="${weight}"]`,
+    );
     const target = row && [
       row.querySelector(`[data-action="${action}"]`),
       row.querySelector('[data-action="increase"]'),
@@ -192,9 +238,10 @@ export function initCart(products) {
 
   // ---- Events -----------------------------------------------------------------
 
-  // "Add" buttons: one listener on the grid serves every card, including
-  // the cards that filters.js draws again later (event delegation).
-  el.grid.addEventListener('click', (event) => {
+  // "Add" buttons in the catalog (only on the home page): one listener on
+  // the grid serves every card, including the cards that filters.js draws
+  // again later (event delegation). ?. skips this on pages without a grid.
+  document.getElementById('product-grid')?.addEventListener('click', (event) => {
     const button = event.target.closest('.product-card__add');
     if (button) add(button.dataset.productId);
   });
@@ -204,14 +251,18 @@ export function initCart(products) {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
 
+    const row = button.closest('.cart-item');
+    const id = row.dataset.productId;
+    const weight = Number(row.dataset.weight); // data-* values are strings
+    const line = findLine(id, weight);
+    if (!line) return;
+
     const { action } = button.dataset;
-    const { productId } = button.closest('.cart-item').dataset;
+    if (action === 'increase') changeQuantity(line, 1);
+    if (action === 'decrease') changeQuantity(line, -1);
+    if (action === 'remove') remove(line);
 
-    if (action === 'increase') changeQuantity(productId, 1);
-    if (action === 'decrease') changeQuantity(productId, -1);
-    if (action === 'remove') remove(productId);
-
-    restoreFocus(action, productId);
+    restoreFocus(action, id, weight);
   });
 
   // showModal() opens the dialog as a modal window (see index.html).
@@ -223,7 +274,7 @@ export function initCart(products) {
     //    itself: the panel covers the whole dialog box, so a click that lands
     //    directly on the dialog can only be on the backdrop outside it.
     // 2. The "Browse coffee" link in the empty cart closes the drawer; the
-    //    page then scrolls to #catalog as a normal link does.
+    //    page then goes to the catalog as a normal link does.
     if (event.target === el.dialog || event.target.closest('[data-cart-close]')) {
       el.dialog.close();
     }
@@ -243,4 +294,7 @@ export function initCart(products) {
   onLanguageChange(render);
 
   render();
+
+  // What other modules may use: the product page adds through this.
+  return { add };
 }
