@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ROAST favicon: a coffee bean on the brand's dark color -->
+  <rect width="64" height="64" rx="14" fill="#24221f"/>
+  <g transform="rotate(-35 32 32)">
+    <ellipse cx="32" cy="32" rx="15" ry="21" fill="#c08457"/>
+    <path d="M32 11c-6 7 6 14 0 21s6 14 0 21" fill="none" stroke="#24221f" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

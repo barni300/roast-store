@@ -456,6 +456,42 @@
   color: var(--color-bg-secondary);
 }
 
+/* ---- Site footer ----
+   Continues the dark newsletter section; a thin line separates them. */
+.site-footer {
+  padding-block: var(--space-xl);
+  background-color: var(--color-dark);
+  border-top: 1px solid rgb(243 239 231 / 0.15);
+  color: var(--color-bg-secondary); /* 11.8:1 */
+  font-size: var(--text-sm);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.site-footer__about {
+  max-width: 40rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+}
+
+/* Links on the dark background: light and underlined, so they are
+   recognizable as links without relying on color. */
+.site-footer a {
+  color: var(--color-bg);
+}
+
+.site-footer a:hover {
+  color: var(--color-white);
+  text-decoration-thickness: 2px;
+}
+
 /* ---- Product card ----
    Base styles are for a NARROW card (about 160px, two columns on a phone).
    The wide version is in responsive.css: a container query switches it

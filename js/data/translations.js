@@ -99,6 +99,10 @@ export const translations = {
     'newsletter.errorEmpty': 'Enter your email address.',
     'newsletter.errorInvalid': 'This doesn’t look like an email address. Example: name@example.com',
     'newsletter.success': 'Thank you! {email} is a valid address. This is a demo, so nothing was sent and no emails will arrive.',
+
+    'footer.about': 'A portfolio project: a demo store, not a real shop. Nothing is sold, sent or saved on a server.',
+    'footer.source': 'Source code on GitHub',
+    'footer.photo': 'Photo:',
   },
 
   sk: {
@@ -190,5 +194,9 @@ export const translations = {
     'newsletter.errorEmpty': 'Zadajte svoju e-mailovú adresu.',
     'newsletter.errorInvalid': 'Toto nevyzerá ako e-mailová adresa. Príklad: meno@priklad.sk',
     'newsletter.success': 'Ďakujeme! Adresa {email} je platná. Ide o ukážku, takže sa nič neodoslalo a žiadne e-maily neprídu.',
+
+    'footer.about': 'Projekt do portfólia: ukážkový obchod, nie skutočný. Nič sa nepredáva, neodosiela ani neukladá na server.',
+    'footer.source': 'Zdrojový kód na GitHube',
+    'footer.photo': 'Foto:',
   },
 };
