@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- product-details.js replaces the title with the coffee's name -->
   <title>Coffee — ROAST</title>
-  <meta name="description" data-i18n-attr="content: meta.description" content="ROAST is a specialty coffee store: single-origin beans from around the world, with roast levels, processing methods and tasting notes for every coffee.">
+  <!-- product-details.js writes a description for each coffee -->
+  <meta name="description" content="ROAST is a specialty coffee store: single-origin beans from around the world, with roast levels, processing methods and tasting notes for every coffee.">
 
   <!-- Color of the browser toolbar on Android, matching the page background -->
   <meta name="theme-color" content="#f3efe7">
@@ -285,6 +286,43 @@
             <p class="brew-note" data-i18n="product.brewNote"></p>
           </section>
         </div>
+
+        <!-- <aside>: content related to the article, but not part of it. -->
+        <aside class="related" aria-labelledby="related-title">
+          <h2 class="product-section__title" id="related-title" data-i18n="product.related"></h2>
+          <ul class="product-grid" id="related-grid"></ul>
+          <!-- The same card as in the catalog (index.html), drawn by catalog.js -->
+          <template id="product-card-template">
+            <li>
+              <article class="product-card">
+                <div class="product-card__media" aria-hidden="true">
+                  <div class="bag">
+                    <div class="bag__label">
+                      <span class="bag__brand">ROAST</span>
+                      <span class="bag__name"></span>
+                      <span class="bag__origin"></span>
+                      <span class="bag__roast"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="product-card__body">
+                  <p class="product-card__meta"></p>
+                  <h3 class="product-card__title"><a class="product-card__link"></a></h3>
+                  <p class="product-card__notes"></p>
+                  <p class="roast-level">
+                    <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="roast-level__label"></span>
+                  </p>
+                  <div class="product-card__footer">
+                    <p class="product-card__price"><span class="product-card__amount"></span> <span class="product-card__weight"></span></p>
+                    <!-- catalog.js sets the text ("Add") and the full name for screen readers -->
+                    <button class="button button--primary button--small product-card__add" type="button"></button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </template>
+        </aside>
       </article>
 
       <!-- Shown instead when the address has no id or an unknown one. -->

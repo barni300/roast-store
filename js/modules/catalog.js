@@ -15,12 +15,13 @@ export function productUrl(product) {
 }
 
 /**
- * Builds one card from the template.
+ * Builds one card from the template. Exported: the product page draws its
+ * "You may also like" cards with it too (related.js).
  * @param {HTMLTemplateElement} template
  * @param {import('../data/products.js').Product} product
  * @returns {DocumentFragment}
  */
-function createCard(template, product) {
+export function createCard(template, product) {
   // cloneNode(true) copies the template's content with all its children.
   const card = template.content.cloneNode(true);
 

@@ -9,12 +9,49 @@
  * and the button text are always computed from what the form shows.
  * The sections below the form are drawn by product-info.js.
  */
-import { t, getLanguage, formatPrice, formatWeight, onLanguageChange } from './i18n.js';
+import { t, getLanguage, getLocale, formatPrice, formatWeight, onLanguageChange } from './i18n.js';
 import { MAX_QUANTITY } from './cart.js';
 import { renderProductInfo } from './product-info.js';
+import { renderRelated } from './related.js';
+import { productUrl } from './catalog.js';
 
 /** Keeps a number between 1 and MAX_QUANTITY. */
 const clamp = (number) => Math.min(MAX_QUANTITY, Math.max(1, number));
+
+/**
+ * Returns the <meta> or <link> in <head> with this attribute value,
+ * creating it first if the page doesn't have one.
+ * headTag('link', 'rel', 'canonical') → <link rel="canonical">
+ */
+function headTag(tag, attribute, value) {
+  let element = document.head.querySelector(`${tag}[${attribute}="${value}"]`);
+  if (!element) {
+    element = document.createElement(tag);
+    element.setAttribute(attribute, value);
+    document.head.append(element);
+  }
+  return element;
+}
+
+/**
+ * The search result snippet for this coffee, built from its data:
+ * "Nyeri: washed specialty coffee from Kenya. Tasting notes: blackcurrant,
+ * grapefruit and hibiscus. Whole bean in 250 g or 1 kg bags."
+ */
+function describe(product) {
+  const locale = getLocale();
+  const lower = (text) => text.toLocaleLowerCase(locale);
+  // conjunction joins with "and" / "a", disjunction with "or" / "alebo".
+  const list = (items, type) => new Intl.ListFormat(locale, { type }).format(items);
+
+  return t('meta.productDescription', {
+    name: product.name,
+    origin: t(`origin.${product.origin}`),
+    process: lower(t(`process.${product.process}`)),
+    notes: lower(list(product.notes[getLanguage()], 'conjunction')),
+    sizes: list(product.sizes.map((size) => formatWeight(size.weight)), 'disjunction'),
+  });
+}
 
 /**
  * @param {import('../data/products.js').Product[]} products
@@ -32,6 +69,9 @@ export function initProductPage(products, cart) {
 
   if (!product) {
     missing.hidden = false;
+    // "Not found" is a valid page for the server (status 200), so search
+    // engines are told not to list it.
+    headTag('meta', 'name', 'robots').content = 'noindex';
     const renderMissing = () => {
       crumb.textContent = t('product.notFound');
       document.title = `${t('product.notFound')} — ROAST`;
@@ -51,6 +91,12 @@ export function initProductPage(products, cart) {
   const addButton = find('.product__add');
 
   // ---- Parts that don't depend on the language: set once --------------------
+
+  // The one address of this page for search engines, built from the id
+  // only: product.html?id=kenya-nyeri&utm_source=… counts as the same page.
+  // new URL(relative, base) turns the relative address into a full one on
+  // the current domain.
+  headTag('link', 'rel', 'canonical').href = new URL(productUrl(product), window.location.href).href;
 
   crumb.textContent = product.name;
   find('.product__title').textContent = product.name;
@@ -122,6 +168,7 @@ export function initProductPage(products, cart) {
     const roast = t(`roast.${product.roast}`);
 
     document.title = `${product.name} — ROAST`;
+    headTag('meta', 'name', 'description').content = describe(product);
     find('.product__meta').textContent = `${origin} · ${t(`process.${product.process}`)}`;
     find('.product__notes').textContent = product.notes[getLanguage()].join('\u00A0· ');
     find('.roast-level__label').textContent = roast;
@@ -133,6 +180,7 @@ export function initProductPage(products, cart) {
       price.textContent = formatPrice(size.price);
     }
     renderProductInfo(page, product); // origin, flavour, process, brewing
+    renderRelated(product, products);   // "You may also like"
     update();
   }
 

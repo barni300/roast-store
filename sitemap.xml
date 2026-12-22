@@ -1,8 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The list of pages for search engines. This site has one page. -->
+<!-- The list of pages for search engines: the home page and one page per
+     coffee (product.html?id=…). Keep it in step with js/data/products.js. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://roast-store-teal.vercel.app/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=ethiopia-yirgacheffe</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=kenya-nyeri</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=rwanda-nyamasheke</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=colombia-huila</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=guatemala-antigua</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=costa-rica-tarrazu</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=brazil-cerrado</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://roast-store-teal.vercel.app/product.html?id=indonesia-gayo</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
