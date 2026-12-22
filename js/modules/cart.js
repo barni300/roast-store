@@ -238,10 +238,10 @@ export function initCart(products) {
 
   // ---- Events -----------------------------------------------------------------
 
-  // "Add" buttons in the catalog (only on the home page): one listener on
-  // the grid serves every card, including the cards that filters.js draws
-  // again later (event delegation). ?. skips this on pages without a grid.
-  document.getElementById('product-grid')?.addEventListener('click', (event) => {
+  // "Add" buttons on product cards: in the catalog and in "You may also
+  // like" on product pages. One listener on the document serves every card,
+  // including cards drawn later by filters.js (event delegation).
+  document.addEventListener('click', (event) => {
     const button = event.target.closest('.product-card__add');
     if (button) add(button.dataset.productId);
   });

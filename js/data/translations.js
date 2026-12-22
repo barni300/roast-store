@@ -113,6 +113,8 @@ export const translations = {
     'product.scale': '{value} of {max}',
     'product.process': 'Process: {name}',
     'product.brew': 'How to brew',
+    'product.related': 'You may also like',
+    'meta.productDescription': '{name}: {process} specialty coffee from {origin}. Tasting notes: {notes}. Whole bean in {sizes} bags.',
     'product.brewNote': 'A starting point, not a rule. If the cup tastes sour, grind finer; if it tastes bitter, grind coarser.',
 
     'processInfo.washed': 'The fruit is removed from the bean soon after picking. The beans ferment briefly in water and are washed clean before drying. With no fruit left on the bean, the cup is clean and clear: the acidity and the character of the region come through.',
@@ -251,6 +253,8 @@ export const translations = {
     'product.scale': '{value} z {max}',
     'product.process': 'Úprava: {name}',
     'product.brew': 'Ako pripraviť',
+    'product.related': 'Mohlo by vás zaujímať',
+    'meta.productDescription': '{name}: výberová káva z krajiny {origin}, úprava {process}. Chuťové tóny: {notes}. Celé zrno v balení {sizes}.',
     'product.brewNote': 'Východiskový bod, nie pravidlo. Ak je káva kyslá, pomeľte ju jemnejšie; ak je horká, hrubšie.',
 
     'processInfo.washed': 'Dužina sa zo zrna odstráni krátko po zbere. Zrná krátko fermentujú vo vode a pred sušením sa dočista umyjú. Keďže na zrne nezostane žiadne ovocie, šálka je čistá a priezračná: vynikne kyslosť aj charakter regiónu.',
