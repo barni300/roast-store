@@ -104,248 +104,48 @@
           <p class="catalog__intro">Single origins, each roasted to bring out what makes it different.</p>
         </div>
 
-        <!-- TEMPORARY: 8 hand-written cards to test the grid. In stage 8 JavaScript renders them from js/data/products.js -->
-        <ul class="product-grid">
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--light">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Yirgacheffe</span>
-                    <span class="bag__origin">Ethiopia</span>
-                    <span class="bag__roast">Light roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Ethiopia · Washed</p>
-                <h3 class="product-card__title">Yirgacheffe</h3>
-                <p class="product-card__notes">Jasmine&nbsp;· Bergamot&nbsp;· Peach</p>
-                <p class="roast-level roast-level--light">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Light roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€14.50 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Yirgacheffe to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
+        <!-- JavaScript (js/modules/catalog.js) fills this list from js/data/products.js -->
+        <ul class="product-grid" id="product-grid"></ul>
 
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--light">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Nyeri</span>
-                    <span class="bag__origin">Kenya</span>
-                    <span class="bag__roast">Light roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Kenya · Washed</p>
-                <h3 class="product-card__title">Nyeri</h3>
-                <p class="product-card__notes">Blackcurrant&nbsp;· Grapefruit&nbsp;· Hibiscus</p>
-                <p class="roast-level roast-level--light">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Light roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€16.90 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Nyeri to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
+        <noscript>
+          <p class="catalog__noscript">Please enable JavaScript to see our coffee.</p>
+        </noscript>
 
+        <!--
+          Blueprint of one product card. A <template> is not rendered and its content is inert:
+          catalog.js copies it once per product and fills in the text.
+        -->
+        <template id="product-card-template">
           <li>
             <article class="product-card">
               <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--light">
+                <div class="bag">
                   <div class="bag__label">
                     <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Nyamasheke</span>
-                    <span class="bag__origin">Rwanda</span>
-                    <span class="bag__roast">Light roast</span>
+                    <span class="bag__name"></span>
+                    <span class="bag__origin"></span>
+                    <span class="bag__roast"></span>
                   </div>
                 </div>
               </div>
               <div class="product-card__body">
-                <p class="product-card__meta">Rwanda · Natural</p>
-                <h3 class="product-card__title">Nyamasheke</h3>
-                <p class="product-card__notes">Strawberry&nbsp;· Plum&nbsp;· Black tea</p>
-                <p class="roast-level roast-level--light">
+                <p class="product-card__meta"></p>
+                <h3 class="product-card__title"></h3>
+                <p class="product-card__notes"></p>
+                <p class="roast-level">
                   <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Light roast
+                  <span class="roast-level__label"></span>
                 </p>
                 <div class="product-card__footer">
-                  <p class="product-card__price">€15.80 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Nyamasheke to cart</span>
+                  <p class="product-card__price"><span class="product-card__amount"></span> <span class="product-card__weight"></span></p>
+                  <button class="button button--primary button--small product-card__add" type="button">
+                    Add<span class="visually-hidden"> <span class="product-card__add-name"></span> to cart</span>
                   </button>
                 </div>
               </div>
             </article>
           </li>
-
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--medium">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Huila</span>
-                    <span class="bag__origin">Colombia</span>
-                    <span class="bag__roast">Medium roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Colombia · Washed</p>
-                <h3 class="product-card__title">Huila</h3>
-                <p class="product-card__notes">Red apple&nbsp;· Caramel&nbsp;· Cocoa</p>
-                <p class="roast-level roast-level--medium">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Medium roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€13.50 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Huila to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--medium">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Antigua</span>
-                    <span class="bag__origin">Guatemala</span>
-                    <span class="bag__roast">Medium roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Guatemala · Washed</p>
-                <h3 class="product-card__title">Antigua</h3>
-                <p class="product-card__notes">Milk chocolate&nbsp;· Almond&nbsp;· Orange zest</p>
-                <p class="roast-level roast-level--medium">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Medium roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€13.90 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Antigua to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--medium">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Tarrazú</span>
-                    <span class="bag__origin">Costa Rica</span>
-                    <span class="bag__roast">Medium roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Costa Rica · Honey</p>
-                <h3 class="product-card__title">Tarrazú</h3>
-                <p class="product-card__notes">Honey&nbsp;· Apricot&nbsp;· Cane sugar</p>
-                <p class="roast-level roast-level--medium">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Medium roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€15.20 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Tarrazú to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--dark">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Cerrado Mineiro</span>
-                    <span class="bag__origin">Brazil</span>
-                    <span class="bag__roast">Dark roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Brazil · Natural</p>
-                <h3 class="product-card__title">Cerrado Mineiro</h3>
-                <p class="product-card__notes">Dark chocolate&nbsp;· Hazelnut&nbsp;· Brown sugar</p>
-                <p class="roast-level roast-level--dark">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Dark roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€12.90 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Cerrado Mineiro to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="product-card">
-              <div class="product-card__media" aria-hidden="true">
-                <div class="bag bag--dark">
-                  <div class="bag__label">
-                    <span class="bag__brand">ROAST</span>
-                    <span class="bag__name">Gayo</span>
-                    <span class="bag__origin">Indonesia</span>
-                    <span class="bag__roast">Dark roast</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product-card__body">
-                <p class="product-card__meta">Indonesia · Wet-hulled</p>
-                <h3 class="product-card__title">Gayo</h3>
-                <p class="product-card__notes">Cedar&nbsp;· Dark chocolate&nbsp;· Clove</p>
-                <p class="roast-level roast-level--dark">
-                  <span class="roast-level__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  Dark roast
-                </p>
-                <div class="product-card__footer">
-                  <p class="product-card__price">€13.20 <span class="product-card__weight">/ 250 g</span></p>
-                  <button class="button button--primary button--small" type="button">
-                    Add<span class="visually-hidden"> Gayo to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </li>
-        </ul>
+        </template>
       </div>
     </section>
 
