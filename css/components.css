@@ -123,6 +123,39 @@
   color: var(--color-accent-strong);
 }
 
+/* ---- Language switch: EN | SK in the header ---- */
+.lang-switch {
+  display: flex;
+}
+
+.lang-switch__button {
+  position: relative; /* keeps the visually hidden full name inside the button */
+  min-width: 40px;
+  height: 44px;
+  padding: 0 var(--space-xs);
+  background: none;
+  border: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted-strong);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.lang-switch__button:hover {
+  color: var(--color-text);
+}
+
+/* The active language: darker AND underlined, so it doesn't rely on
+   color alone (some people can't tell these shades apart). */
+.lang-switch__button[aria-pressed="true"] {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
 /* ---- Buttons ----
    .button holds the shared shape; modifiers set the colors. */
 .button {
