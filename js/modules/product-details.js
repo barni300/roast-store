@@ -7,9 +7,11 @@
  *
  * The form (bag size + quantity) is the source of truth again: the price
  * and the button text are always computed from what the form shows.
+ * The sections below the form are drawn by product-info.js.
  */
 import { t, getLanguage, formatPrice, formatWeight, onLanguageChange } from './i18n.js';
 import { MAX_QUANTITY } from './cart.js';
+import { renderProductInfo } from './product-info.js';
 
 /** Keeps a number between 1 and MAX_QUANTITY. */
 const clamp = (number) => Math.min(MAX_QUANTITY, Math.max(1, number));
@@ -130,6 +132,7 @@ export function initProductPage(products, cart) {
     for (const { size, price } of priceLabels) {
       price.textContent = formatPrice(size.price);
     }
+    renderProductInfo(page, product); // origin, flavour, process, brewing
     update();
   }
 

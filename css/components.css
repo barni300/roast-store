@@ -1121,7 +1121,7 @@ input.stepper__value {
 }
 
 /* Mobile: the bag above the details. Tablet and up: side by side. */
-.product {
+.product__hero {
   display: grid;
   gap: var(--space-xl);
 }
@@ -1242,6 +1242,123 @@ input.stepper__value {
 .size-option__input:focus-visible + .size-option {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
+}
+
+/* ---- Product details: about, flavour profile, process, brewing ---- */
+.product__details {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+/* A thin line above each section separates the topics. */
+.product-section {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-bg-secondary);
+}
+
+.product-section__title {
+  margin-bottom: var(--space-md);
+  font-size: var(--text-2xl);
+}
+
+.product__description {
+  max-width: 65ch; /* about 65 characters a line: easy to read */
+  margin-bottom: var(--space-md);
+  font-size: var(--text-lg);
+}
+
+/* Facts table: term on the left, value on the right, a line between rows.
+   Each <div> row of the <dl> is a two-column grid. */
+.facts__row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 2fr) 3fr;
+  gap: var(--space-sm);
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--color-bg-secondary);
+}
+
+.facts dt {
+  color: var(--color-text-muted-strong);
+}
+
+.facts dd {
+  font-weight: var(--weight-medium);
+}
+
+/* Flavour scales: a name and five bars, filled up to the value. */
+.scales {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.scale-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.scale-row dt {
+  color: var(--color-text-muted-strong);
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 2.5rem));
+  gap: 4px;
+}
+
+/* An empty bar is an outline, a filled bar is solid: the difference is in
+   the shape, not only in the color. */
+.scale > span {
+  height: 10px;
+  border: 1px solid var(--color-accent-strong);
+  border-radius: var(--radius-full);
+}
+
+.scale > .is-on {
+  background-color: var(--color-accent-strong);
+}
+
+.product-process__title {
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-xl);
+}
+
+.product-process__text {
+  max-width: 65ch;
+}
+
+/* Brew recipes: two cards, side by side when there is room.
+   auto-fit + minmax: as many 16rem columns as fit, at least one. */
+.brew-guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-md);
+}
+
+.brew-card {
+  padding: var(--space-md);
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+}
+
+.brew-card__title {
+  margin-bottom: var(--space-xs);
+  font-size: var(--text-xl);
+}
+
+.brew-card .facts__row:last-child {
+  border-bottom: 0;
+}
+
+.brew-note {
+  max-width: 65ch;
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted-strong);
 }
 
 /* ---- Unknown coffee ---- */
