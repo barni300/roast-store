@@ -96,10 +96,29 @@
   .product-grid {
     gap: var(--space-xl) var(--space-md);
   }
+
+  /* Filters: search on its own row, the three selects side by side. */
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filters__field--sort {
+    grid-column: auto;
+  }
 }
 
 /* ---- Desktop: 1024px ---- */
 @media (min-width: 64rem) {
+  /* Everything in one row; search is 1.5 times wider than a select.
+     Not wider: "Price: high to low" must still fit at 1024px. */
+  .filters {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .filters__field--search {
+    grid-column: auto;
+  }
+
   .product-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

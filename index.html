@@ -104,6 +104,48 @@
           <p class="catalog__intro">Single origins, each roasted to bring out what makes it different.</p>
         </div>
 
+        <!--
+          Search, filters and sort. role="search" marks it as a search landmark,
+          so screen reader users can jump straight to it.
+          js/modules/filters.js fills the origin and roast options from the data.
+        -->
+        <form class="filters" id="catalog-filters" role="search" aria-label="Coffee">
+          <div class="filters__field filters__field--search">
+            <label class="filters__label" for="filter-search">Search</label>
+            <input class="filters__control" type="search" id="filter-search" name="search"
+                   placeholder="Name, origin or flavour" autocomplete="off">
+          </div>
+
+          <div class="filters__field">
+            <label class="filters__label" for="filter-origin">Origin</label>
+            <select class="filters__control filters__select" id="filter-origin" name="origin">
+              <option value="">All origins</option>
+            </select>
+          </div>
+
+          <div class="filters__field">
+            <label class="filters__label" for="filter-roast">Roast</label>
+            <select class="filters__control filters__select" id="filter-roast" name="roast">
+              <option value="">All roasts</option>
+            </select>
+          </div>
+
+          <div class="filters__field filters__field--sort">
+            <label class="filters__label" for="filter-sort">Sort by</label>
+            <select class="filters__control filters__select" id="filter-sort" name="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="catalog__status-bar">
+          <!-- role="status": screen readers announce changes to this text without moving focus -->
+          <p class="catalog__count" id="catalog-count" role="status"></p>
+          <button class="catalog__clear" id="catalog-clear" type="button" hidden>Clear filters</button>
+        </div>
+
         <!-- JavaScript (js/modules/catalog.js) fills this list from js/data/products.js -->
         <ul class="product-grid" id="product-grid"></ul>
 

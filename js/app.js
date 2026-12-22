@@ -3,7 +3,8 @@
  */
 import { products } from './data/products.js';
 import { initNavigation } from './modules/navigation.js';
-import { renderCatalog } from './modules/catalog.js';
+import { initFilters } from './modules/filters.js';
 
 initNavigation();
-renderCatalog(products);
+// Sets up search, filters and sort, then renders the catalog (catalog.js).
+initFilters(products);

@@ -89,6 +89,12 @@ p {
   padding: 0;
 }
 
+/* The hidden attribute always hides. Without this, any class that sets
+   display (e.g. display: flex) would show a "hidden" element again. */
+[hidden] {
+  display: none !important;
+}
+
 /* Respect the user's OS setting to reduce motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
