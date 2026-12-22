@@ -7,8 +7,9 @@
  */
 
 // TEMPORARY English labels for the data keys. Stage 11 moves them into
-// i18n.js together with the Slovak versions.
-const LABELS = {
+// i18n.js together with the Slovak versions. Exported: filters.js uses
+// them for the select options and the search.
+export const LABELS = {
   origin: {
     ethiopia: 'Ethiopia',
     kenya: 'Kenya',
