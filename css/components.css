@@ -200,6 +200,17 @@
   color: var(--color-text);
 }
 
+/* Light button for dark sections (the dark primary button would vanish there). */
+.button--light {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.button--light:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
 /* Compact size, e.g. inside product cards. */
 .button--small {
   min-height: 44px;
@@ -360,6 +371,89 @@
 
 .catalog__clear:hover {
   color: var(--color-text);
+}
+
+/* ---- Newsletter ----
+   The brand's dark section color. Text on it uses the light background
+   colors: --color-bg is 13.8:1, --color-bg-secondary is 11.8:1.
+   The accent focus ring is 3.6:1 here, above the 3:1 required. */
+.newsletter {
+  padding-block: var(--space-2xl);
+  background-color: var(--color-dark);
+  color: var(--color-bg);
+}
+
+/* Mobile: text above the form. Tablet and up: side by side (responsive.css). */
+.newsletter__inner {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.newsletter__lead {
+  max-width: 32rem;
+  margin-top: var(--space-sm);
+  font-size: var(--text-lg);
+  color: var(--color-bg-secondary);
+}
+
+.newsletter__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+/* Mobile: field and button stacked, both full width.
+   From 480px: one row (responsive.css). */
+.newsletter__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.newsletter__input {
+  flex-grow: 1;
+  min-width: 0; /* a flex item may not shrink below its content without this */
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  font-size: var(--text-base); /* 16px: no zoom on focus in iOS Safari */
+  background-color: var(--color-white);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+}
+
+.newsletter__input::placeholder {
+  color: var(--color-text-muted-strong);
+}
+
+/* The field with a wrong address gets a red border, in addition to the
+   error text: the error isn't shown by color alone. */
+.newsletter__input[aria-invalid="true"] {
+  border-color: var(--color-error-on-dark);
+}
+
+/* The messages stay in the page even when empty: screen readers watch a
+   live region only if it already exists when its text changes. Empty,
+   they take no space; with text, they get a margin. */
+.newsletter__error:not(:empty),
+.newsletter__success:not(:empty) {
+  margin-top: var(--space-xs);
+}
+
+.newsletter__error {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-error-on-dark);
+}
+
+.newsletter__success {
+  font-weight: var(--weight-medium);
+}
+
+.newsletter__note {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-bg-secondary);
 }
 
 /* ---- Product card ----

@@ -21,6 +21,10 @@
   --color-text-muted-strong: #6b6156; /* 5.3:1 on --color-bg */
   --color-accent-strong: #8a5535;     /* 5.3:1 on --color-bg */
 
+  /* ---- Colors: error text on the dark section ----
+     A soft warm red from the same family as the accent: 8.0:1 on --color-dark. */
+  --color-error-on-dark: #f2a68c;
+
   /* ---- Typography: font families ----
      After the web font come fallbacks, used while it loads or if it fails. */
   --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

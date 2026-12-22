@@ -203,7 +203,42 @@
       </div>
     </section>
 
-    <!-- Newsletter: stage 12 -->
+    <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="container newsletter__inner">
+        <div class="newsletter__text">
+          <h2 class="newsletter__title" id="newsletter-title" data-i18n="newsletter.title">Brewing tips, once a month</h2>
+          <p class="newsletter__lead" data-i18n="newsletter.lead">Recipes for filter and espresso, and new coffees as soon as they arrive. Nothing else.</p>
+        </div>
+
+        <!--
+          novalidate turns off the browser's own error bubbles: they appear in
+          the browser's language, not the site's, and look different everywhere.
+          js/modules/newsletter.js checks the address and shows our messages.
+        -->
+        <form class="newsletter__form" id="newsletter-form" novalidate>
+          <label class="newsletter__label" for="newsletter-email" data-i18n="newsletter.label">Email address</label>
+          <div class="newsletter__row">
+            <!--
+              type="email": phones show a keyboard with "@".
+              autocomplete="email": the browser can fill in the saved address.
+              aria-describedby: a screen reader reads these texts after the label.
+            -->
+            <input class="newsletter__input" type="email" id="newsletter-email" name="email"
+                   autocomplete="email" placeholder="name@example.com"
+                   aria-describedby="newsletter-error newsletter-note"
+                   data-i18n-attr="placeholder: newsletter.placeholder">
+            <button class="button button--light" type="submit" data-i18n="newsletter.submit">Subscribe</button>
+          </div>
+
+          <!-- role="alert": read out at once when an error appears -->
+          <p class="newsletter__error" id="newsletter-error" role="alert"></p>
+          <!-- role="status": read out politely when the success text appears -->
+          <p class="newsletter__success" id="newsletter-success" role="status"></p>
+
+          <p class="newsletter__note" id="newsletter-note" data-i18n="newsletter.note">Demo store: the address is checked only in your browser. It is not sent or saved anywhere.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer>

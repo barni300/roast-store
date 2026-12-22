@@ -89,6 +89,16 @@ export const translations = {
 
     'toast.added': '{name} added to cart',
     'toast.limit': 'You can add up to {max} bags of {name}.',
+
+    'newsletter.title': 'Brewing tips, once a month',
+    'newsletter.lead': 'Recipes for filter and espresso, and new coffees as soon as they arrive. Nothing else.',
+    'newsletter.label': 'Email address',
+    'newsletter.placeholder': 'name@example.com',
+    'newsletter.submit': 'Subscribe',
+    'newsletter.note': 'Demo store: the address is checked only in your browser. It is not sent or saved anywhere.',
+    'newsletter.errorEmpty': 'Enter your email address.',
+    'newsletter.errorInvalid': 'This doesn’t look like an email address. Example: name@example.com',
+    'newsletter.success': 'Thank you! {email} is a valid address. This is a demo, so nothing was sent and no emails will arrive.',
   },
 
   sk: {
@@ -170,5 +180,15 @@ export const translations = {
 
     'toast.added': 'Pridané do košíka: {name}',
     'toast.limit': 'Z kávy {name} môžete pridať najviac {max} balení.',
+
+    'newsletter.title': 'Tipy na prípravu raz za mesiac',
+    'newsletter.lead': 'Recepty na filter aj espresso a nové kávy hneď, ako dorazia. Nič viac.',
+    'newsletter.label': 'E-mailová adresa',
+    'newsletter.placeholder': 'meno@priklad.sk',
+    'newsletter.submit': 'Odoberať',
+    'newsletter.note': 'Ukážkový obchod: adresa sa kontroluje len vo vašom prehliadači. Nikam sa neodosiela ani neukladá.',
+    'newsletter.errorEmpty': 'Zadajte svoju e-mailovú adresu.',
+    'newsletter.errorInvalid': 'Toto nevyzerá ako e-mailová adresa. Príklad: meno@priklad.sk',
+    'newsletter.success': 'Ďakujeme! Adresa {email} je platná. Ide o ukážku, takže sa nič neodoslalo a žiadne e-maily neprídu.',
   },
 };
