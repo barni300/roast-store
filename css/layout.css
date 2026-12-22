@@ -14,6 +14,12 @@ html {
   }
 }
 
+/* While the cart drawer is open, the page behind it doesn't scroll.
+   :has() = "html that contains an open .cart-drawer". */
+html:has(.cart-drawer[open]) {
+  overflow: hidden;
+}
+
 /* Centered content column with side padding. */
 .container {
   width: min(100% - 2 * var(--gutter), var(--container-max));

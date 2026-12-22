@@ -587,3 +587,279 @@
   line-height: 18px;
   text-align: center;
 }
+
+/* ---- Cart drawer ----
+   A <dialog> is centered by default. Here it becomes a full-height panel
+   on the right edge: margin-left: auto pushes it right. */
+.cart-drawer {
+  width: min(100%, 26rem);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ::backdrop is the layer between the dialog and the page. */
+.cart-drawer::backdrop {
+  background-color: rgb(36 34 31 / 0.55);
+}
+
+/* Slide in on open. With reduced motion, reset.css makes it instant. */
+.cart-drawer[open] {
+  animation: drawer-in var(--duration-base) var(--ease-out);
+}
+
+.cart-drawer[open]::backdrop {
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Header on top, the list fills the middle and scrolls, total at the bottom. */
+.cart-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cart-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--header-height);
+  padding-inline: var(--space-md) var(--space-xs);
+  border-bottom: 1px solid var(--color-bg-secondary);
+}
+
+.cart-drawer__title {
+  font-size: var(--text-2xl);
+}
+
+.cart-drawer__close {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.cart-drawer__close:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.cart-drawer__close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cart-drawer__empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  color: var(--color-text-muted-strong);
+  text-align: center;
+}
+
+.cart-drawer__list {
+  flex-grow: 1;
+  overflow-y: auto; /* only the list scrolls; header and total stay in place */
+  padding-inline: var(--space-md);
+}
+
+.cart-drawer__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-top: 1px solid var(--color-bg-secondary);
+}
+
+.cart-drawer__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.cart-drawer__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted-strong);
+}
+
+/* ---- Cart line ----
+   grid-template-areas draws the layout with names:
+   the swatch spans both rows; name and price on top, controls below. */
+.cart-item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "swatch info     total"
+    "swatch quantity remove";
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  padding-block: var(--space-md);
+}
+
+.cart-item + .cart-item {
+  border-top: 1px solid var(--color-bg-secondary);
+}
+
+/* A small bag-colored block. bag--medium / bag--dark set --bag-color;
+   a light roast has no modifier, so var() falls back to the light color. */
+.cart-item__swatch {
+  grid-area: swatch;
+  align-self: start;
+  aspect-ratio: 3 / 4;
+  background-color: var(--bag-color, #f7efe1);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: var(--radius-sm);
+}
+
+.cart-item__info {
+  grid-area: info;
+}
+
+.cart-item__name {
+  font-size: var(--text-lg);
+}
+
+.cart-item__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted-strong);
+}
+
+.cart-item__total {
+  grid-area: total;
+  align-self: start;
+  font-weight: var(--weight-bold);
+}
+
+/* − 2 + in one rounded outline. */
+.cart-item__quantity {
+  grid-area: quantity;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-full);
+}
+
+.cart-item__step {
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--text-lg);
+  line-height: 1;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.cart-item__step:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+}
+
+.cart-item__step:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.cart-item__count {
+  min-width: 2ch; /* "10" doesn't make the control jump wider */
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+/* Same link look as "Clear filters". */
+.cart-item__remove {
+  grid-area: remove;
+  justify-self: end;
+  min-height: 44px;
+  padding-inline: var(--space-xs);
+  margin-inline-end: calc(-1 * var(--space-xs)); /* text lines up with the price above */
+  background: none;
+  border: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.cart-item__remove:hover {
+  color: var(--color-text);
+}
+
+/* ---- Toasts ----
+   A fixed column at the bottom of the screen. pointer-events: none lets
+   clicks pass through to the page: toasts have nothing to click. */
+.toast-region {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--space-md);
+  left: var(--gutter);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 24rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-dark);
+  color: var(--color-white); /* 15.9:1 */
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px -8px rgb(36 34 31 / 0.5);
+  font-size: var(--text-sm);
+  animation: toast-in var(--duration-base) var(--ease-out);
+}
+
+/* forwards keeps the end state (invisible) until JS removes the toast. */
+.toast.is-leaving {
+  animation: toast-out var(--duration-base) var(--ease-out) forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

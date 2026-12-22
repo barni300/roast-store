@@ -62,6 +62,7 @@
 
   /* ---- Layers (z-index) ---- */
   --z-header: 100;
+  --z-toast: 200; /* above the header. The cart <dialog> needs no z-index: it opens in the browser's top layer */
 
   /* ---- Shapes ---- */
   --radius-sm: 4px;

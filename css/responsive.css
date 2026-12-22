@@ -105,6 +105,11 @@
   .filters__field--sort {
     grid-column: auto;
   }
+
+  /* Toasts move to the bottom-right corner, away from the content. */
+  .toast-region {
+    align-items: flex-end;
+  }
 }
 
 /* ---- Desktop: 1024px ---- */
