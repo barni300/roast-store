@@ -38,6 +38,14 @@
   }
 }
 
+/* ---- Large phones and up: 480px ---- */
+@media (min-width: 30rem) {
+  /* Newsletter: field and button in one row. */
+  .newsletter__row {
+    flex-direction: row;
+  }
+}
+
 /* ---- Tablet and up: 768px ---- */
 @media (min-width: 48rem) {
   :root {
@@ -104,6 +112,17 @@
 
   .filters__field--sort {
     grid-column: auto;
+  }
+
+  /* Newsletter: text on the left, form on the right. */
+  .newsletter {
+    padding-block: var(--space-3xl);
+  }
+
+  .newsletter__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-xl);
   }
 
   /* Toasts move to the bottom-right corner, away from the content. */
